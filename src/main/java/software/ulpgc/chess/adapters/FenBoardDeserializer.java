@@ -2,7 +2,6 @@ package software.ulpgc.chess.adapters;
 
 import software.ulpgc.chess.domain.model.Board;
 import software.ulpgc.chess.domain.model.Piece;
-import software.ulpgc.chess.domain.model.Rank;
 import software.ulpgc.chess.domain.model.Square;
 import software.ulpgc.chess.ports.BoardDeserializer;
 
@@ -32,7 +31,7 @@ public class FenBoardDeserializer implements BoardDeserializer {
     }
 
     private void placePiece(Map<Square, Piece> piecesAtBoard, char piece, int rankValue, int fileValue) {
-        piecesAtBoard.put(Square.of(rankValue,fileValue), Piece.of(piece));
+        piecesAtBoard.put(Square.of(rankValue,fileValue), Piece.fromSymbol(piece));
     }
 
 
