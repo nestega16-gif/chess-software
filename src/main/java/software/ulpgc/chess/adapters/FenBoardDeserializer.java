@@ -10,7 +10,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class FenBoardDeserializer implements BoardDeserializer {
-    /// arriba-abajo -> izquierda derecha minúscula = pieza negra; mayúscula=pieza blanca
     @Override
     public Board deserialize(String value) {
         return deserialize(value.split("/"));
