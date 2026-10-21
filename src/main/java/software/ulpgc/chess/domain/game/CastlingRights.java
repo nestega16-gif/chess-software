@@ -11,4 +11,8 @@ public record CastlingRights(List<CastlingRightsType> castlingRightsTypes){
         for (char s : symbols) castlingRightsTypes.add(CastlingRightsType.fromSymbol(s));
     }
 
+    public boolean withoutCastlingRights() {
+        return castlingRightsTypes.isEmpty();
+    }
+
 }

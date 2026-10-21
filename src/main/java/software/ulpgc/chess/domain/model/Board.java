@@ -53,15 +53,15 @@ public record Board(Map<Square, Piece> pieces) {
         );
     }
 
-    Piece pieceAt(File file, Rank rank) {
+    public Piece pieceAt(File file, Rank rank) {
         return pieceAt(new Square(file, rank));
     }
 
-    Piece pieceAt(String square) {
+    public Piece pieceAt(String square) {
         return pieceAt(at(square));
     }
 
-    Piece pieceAt(Square square) {
+    public Piece pieceAt(Square square) {
         return pieces.get(square);
     }
 

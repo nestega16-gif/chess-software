@@ -58,6 +58,7 @@ public enum Piece {
         return this == WhiteKing || this == BlackKing;
     }
 
+
     private static final Set<Piece> WHITE_PIECES = Collections.unmodifiableSet(EnumSet.of(WhitePawn, WhiteBishop, WhiteRook, WhiteKing, WhiteQueen, WhiteKnight));
     private boolean isWhite() {
         return WHITE_PIECES.contains(this);

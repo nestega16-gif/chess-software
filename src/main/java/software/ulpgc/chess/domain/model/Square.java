@@ -14,7 +14,5 @@ public record Square(File file, Rank rank) {
         return File.fromSymbol(symbol);
     }
 
-    private static Rank toRank(int value) {
-        return Rank.fromValue(value);
-    }
+    private static Rank toRank(char value) { return Rank.fromValue(Character.getNumericValue(value)); }
 }
