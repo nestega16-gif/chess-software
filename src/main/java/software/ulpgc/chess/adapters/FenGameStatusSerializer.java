@@ -1,7 +1,6 @@
 package software.ulpgc.chess.adapters;
 
 import software.ulpgc.chess.domain.game.CastlingRights;
-import software.ulpgc.chess.domain.game.CastlingRightsType;
 import software.ulpgc.chess.domain.game.EnPassantRights;
 import software.ulpgc.chess.domain.game.GameStatus;
 import software.ulpgc.chess.domain.model.Color;
