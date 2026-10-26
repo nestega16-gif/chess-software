@@ -5,8 +5,10 @@ import software.ulpgc.chess.domain.model.Piece;
 import software.ulpgc.chess.domain.model.Square;
 import software.ulpgc.chess.ports.BoardDeserializer;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.stream.IntStream;
 
 public class FenBoardDeserializer implements BoardDeserializer {
     @Override
@@ -14,11 +16,12 @@ public class FenBoardDeserializer implements BoardDeserializer {
         return deserialize(value.split("/"));
     }
 
+    private static final int BOARD_SIZE_ZERO_BASED = 7;
+
     private Board deserialize(String[] boardPieces) {
         Map<Square, Piece> piecesAtBoard = new HashMap<>();
-        int rankValue = 8;
-        for (String rowPieces : boardPieces)
-            placeRank(piecesAtBoard, rowPieces, --rankValue);
+        IntStream.range(0, BOARD_SIZE_ZERO_BASED)
+                .forEach(i -> placeRank(piecesAtBoard, boardPieces[i], BOARD_SIZE_ZERO_BASED - i));
         return new Board(piecesAtBoard);
     }
 
