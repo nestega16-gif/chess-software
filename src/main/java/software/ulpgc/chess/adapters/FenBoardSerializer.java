@@ -9,27 +9,28 @@ import software.ulpgc.chess.ports.BoardSerializer;
 
 import java.util.Arrays;
 import java.util.StringJoiner;
+import java.util.stream.Collectors;
 
 public class FenBoardSerializer implements BoardSerializer {
-
-    private static final Rank[] RANKS_TOP_TO_BOTTOM = {
-        Rank.R8, Rank.R7, Rank.R6, Rank.R5, Rank.R4, Rank.R3, Rank.R2, Rank.R1
-    };
-
-    private static final File[] FILES_LEFT_TO_RIGHT = {
-        File.A, File.B, File.C, File.D, File.E, File.F, File.G, File.H
-    };
 
     @Override
     public String serialize(Board board) {
         return serializeRanks(board);
     }
 
+    private static final Rank[] RANKS_TOP_TO_BOTTOM = {
+            Rank.R8, Rank.R7, Rank.R6, Rank.R5, Rank.R4, Rank.R3, Rank.R2, Rank.R1
+    };
+
     private String serializeRanks(Board board) {
-        StringJoiner joiner = new StringJoiner("/");
-        Arrays.stream(RANKS_TOP_TO_BOTTOM).map(rank -> serializeRank(board, rank)).forEach(joiner::add);
-        return joiner.toString();
+        return Arrays.stream(RANKS_TOP_TO_BOTTOM)
+                .map(rank -> serializeRank(board, rank))
+                .collect(Collectors.joining("/"));
     }
+
+    private static final File[] FILES_LEFT_TO_RIGHT = {
+            File.A, File.B, File.C, File.D, File.E, File.F, File.G, File.H
+    };
 
     private String serializeRank(Board board, Rank rank) {
         StringBuilder row = new StringBuilder();
