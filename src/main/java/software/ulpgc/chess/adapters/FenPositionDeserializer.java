@@ -9,11 +9,19 @@ public class FenPositionDeserializer implements PositionDeserializer {
 
     @Override
     public Position deserialize(String position) {
+        String[] positionParts = position.split(" ", 2);
+        String board = positionParts[0]; String gameStatus = positionParts[1];
+        return new Position(deserializeBoard(board), deserializeGamestatus(gameStatus));
+    }
+
+    private Board deserializeBoard(String board) {
         FenBoardDeserializer fenBoardDeserializer = new FenBoardDeserializer();
-        Board board = fenBoardDeserializer.deserialize(position.split(" ")[0]);
+        return fenBoardDeserializer.deserialize(board);
+    }
+
+    private GameStatus deserializeGamestatus(String gameStatus) {
         FenGameStatusDeserializer fenGameStatusDeserializer = new FenGameStatusDeserializer();
-        GameStatus gameStatus = fenGameStatusDeserializer.deserialize(position.split(" ",2)[1]);
-        return new Position(board, gameStatus);
+        return fenGameStatusDeserializer.deserialize(gameStatus);
     }
 
 }

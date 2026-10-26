@@ -8,6 +8,9 @@ public class FenPositionSerializer implements PositionSerializer {
     public String serialize(Position position) {
         FenBoardSerializer fenBoardSerializer = new FenBoardSerializer();
         FenGameStatusSerializer fenGameStatusSerializer = new FenGameStatusSerializer();
-        return fenBoardSerializer.serialize(position.board()) + " " + fenGameStatusSerializer.serialize(position.gameStatus());
+        return String.format("%s %s",
+                fenBoardSerializer.serialize(position.board()),
+                fenGameStatusSerializer.serialize(position.gameStatus())
+        );
     }
 }
