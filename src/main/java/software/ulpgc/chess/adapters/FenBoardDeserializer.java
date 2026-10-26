@@ -16,12 +16,12 @@ public class FenBoardDeserializer implements BoardDeserializer {
         return deserialize(value.split("/"));
     }
 
-    private static final int BOARD_SIZE_ZERO_BASED = 7;
+    private static final int BOARD_SIZE_ZERO_BASED = 8;
 
     private Board deserialize(String[] boardPieces) {
         Map<Square, Piece> piecesAtBoard = new HashMap<>();
         IntStream.range(0, BOARD_SIZE_ZERO_BASED)
-                .forEach(i -> placeRank(piecesAtBoard, boardPieces[i], BOARD_SIZE_ZERO_BASED - i));
+                .forEach(i -> placeRank(piecesAtBoard, boardPieces[i], BOARD_SIZE_ZERO_BASED - i -1));
         return new Board(piecesAtBoard);
     }
 
