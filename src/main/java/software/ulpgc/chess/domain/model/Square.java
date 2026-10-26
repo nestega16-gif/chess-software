@@ -10,6 +10,8 @@ public record Square(File file, Rank rank) {
         return new Square(File.values()[j], Rank.values()[i]);
     }
 
+    public String getNotation() {return String.format("%s%d", file.getSymbol(), rank.getValue()); }
+
     private static File toFile(char symbol) {
         return File.fromSymbol(symbol);
     }
