@@ -1,6 +1,6 @@
-package software.ulpgc.chess.domain.game;
+package software.ulpgc.chess.architecture.domain.game;
 
-import software.ulpgc.chess.domain.model.Square;
+import software.ulpgc.chess.architecture.domain.model.Square;
 
 public record EnPassantRights(EnPassantStatus status, Square square) {
 

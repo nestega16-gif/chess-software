@@ -6,14 +6,14 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
-import software.ulpgc.chess.adapters.FenPositionDeserializer;
-import software.ulpgc.chess.domain.game.CastlingRightsType;
-import software.ulpgc.chess.domain.game.Position;
-import software.ulpgc.chess.domain.model.Color;
-import software.ulpgc.chess.domain.model.File;
-import software.ulpgc.chess.domain.model.Piece;
-import software.ulpgc.chess.domain.model.Rank;
-import software.ulpgc.chess.domain.model.Square;
+import software.ulpgc.chess.Infraestructure.adapters.FenPositionDeserializer;
+import software.ulpgc.chess.architecture.domain.game.CastlingRightsType;
+import software.ulpgc.chess.architecture.domain.game.Position;
+import software.ulpgc.chess.architecture.domain.model.Color;
+import software.ulpgc.chess.architecture.domain.model.File;
+import software.ulpgc.chess.architecture.domain.model.Piece;
+import software.ulpgc.chess.architecture.domain.model.Rank;
+import software.ulpgc.chess.architecture.domain.model.Square;
 
 import static org.junit.jupiter.api.Assertions.*;
 

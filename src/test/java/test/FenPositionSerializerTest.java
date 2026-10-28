@@ -6,9 +6,9 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
-import software.ulpgc.chess.adapters.FenPositionDeserializer;
-import software.ulpgc.chess.adapters.FenPositionSerializer;
-import software.ulpgc.chess.domain.game.Position;
+import software.ulpgc.chess.Infraestructure.adapters.FenPositionDeserializer;
+import software.ulpgc.chess.Infraestructure.adapters.FenPositionSerializer;
+import software.ulpgc.chess.architecture.domain.game.Position;
 
 import static org.junit.jupiter.api.Assertions.*;
 

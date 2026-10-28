@@ -1,14 +1,12 @@
-package software.ulpgc.chess.adapters;
+package software.ulpgc.chess.Infraestructure.adapters;
 
-import software.ulpgc.chess.domain.model.Board;
-import software.ulpgc.chess.domain.model.File;
-import software.ulpgc.chess.domain.model.Piece;
-import software.ulpgc.chess.domain.model.Rank;
-import software.ulpgc.chess.domain.model.Square;
-import software.ulpgc.chess.ports.BoardSerializer;
+import software.ulpgc.chess.architecture.domain.model.Board;
+import software.ulpgc.chess.architecture.domain.model.File;
+import software.ulpgc.chess.architecture.domain.model.Piece;
+import software.ulpgc.chess.architecture.domain.model.Rank;
+import software.ulpgc.chess.architecture.ports.BoardSerializer;
 
 import java.util.Arrays;
-import java.util.StringJoiner;
 import java.util.stream.Collectors;
 
 public class FenBoardSerializer implements BoardSerializer {

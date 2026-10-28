@@ -1,11 +1,10 @@
-package software.ulpgc.chess.adapters;
+package software.ulpgc.chess.Infraestructure.adapters;
 
-import software.ulpgc.chess.domain.model.Board;
-import software.ulpgc.chess.domain.model.Piece;
-import software.ulpgc.chess.domain.model.Square;
-import software.ulpgc.chess.ports.BoardDeserializer;
+import software.ulpgc.chess.architecture.domain.model.Board;
+import software.ulpgc.chess.architecture.domain.model.Piece;
+import software.ulpgc.chess.architecture.domain.model.Square;
+import software.ulpgc.chess.architecture.ports.BoardDeserializer;
 
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.stream.IntStream;

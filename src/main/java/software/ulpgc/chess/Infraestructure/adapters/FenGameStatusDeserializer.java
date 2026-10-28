@@ -1,12 +1,10 @@
-package software.ulpgc.chess.adapters;
+package software.ulpgc.chess.Infraestructure.adapters;
 
-import software.ulpgc.chess.domain.game.CastlingRights;
-import software.ulpgc.chess.domain.game.EnPassantRights;
-import software.ulpgc.chess.domain.game.GameStatus;
-import software.ulpgc.chess.domain.model.Color;
-import software.ulpgc.chess.ports.GameStatusDeserializer;
-
-import java.util.*;
+import software.ulpgc.chess.architecture.domain.game.CastlingRights;
+import software.ulpgc.chess.architecture.domain.game.EnPassantRights;
+import software.ulpgc.chess.architecture.domain.game.GameStatus;
+import software.ulpgc.chess.architecture.domain.model.Color;
+import software.ulpgc.chess.architecture.ports.GameStatusDeserializer;
 
 public class FenGameStatusDeserializer implements GameStatusDeserializer {
 

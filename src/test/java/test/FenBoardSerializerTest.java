@@ -6,12 +6,13 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
-import software.ulpgc.chess.adapters.FenBoardSerializer;
-import software.ulpgc.chess.domain.model.Board;
-import software.ulpgc.chess.domain.model.File;
-import software.ulpgc.chess.domain.model.Piece;
-import software.ulpgc.chess.domain.model.Rank;
-import software.ulpgc.chess.domain.model.Square;
+import software.ulpgc.chess.Infraestructure.adapters.FenBoardDeserializer;
+import software.ulpgc.chess.Infraestructure.adapters.FenBoardSerializer;
+import software.ulpgc.chess.architecture.domain.model.Board;
+import software.ulpgc.chess.architecture.domain.model.File;
+import software.ulpgc.chess.architecture.domain.model.Piece;
+import software.ulpgc.chess.architecture.domain.model.Rank;
+import software.ulpgc.chess.architecture.domain.model.Square;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -492,8 +493,8 @@ public class FenBoardSerializerTest {
         })
         @DisplayName("Debe serializar correctamente FENs conocidos provenientes del deserializador")
         void should_serialize_known_fen_strings(String expectedFen) {
-            software.ulpgc.chess.adapters.FenBoardDeserializer deserializer =
-                    new software.ulpgc.chess.adapters.FenBoardDeserializer();
+            FenBoardDeserializer deserializer =
+                    new FenBoardDeserializer();
             Board board = deserializer.deserialize(expectedFen);
 
             String result = serializer.serialize(board);

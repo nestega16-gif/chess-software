@@ -1,4 +1,4 @@
-package software.ulpgc.chess.domain.game;
+package software.ulpgc.chess.architecture.domain.game;
 
 import java.util.Arrays;
 

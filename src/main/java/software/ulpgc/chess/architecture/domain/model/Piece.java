@@ -1,10 +1,10 @@
-package software.ulpgc.chess.domain.model;
+package software.ulpgc.chess.architecture.domain.model;
 
 import java.util.Collections;
 import java.util.EnumSet;
 import java.util.Set;
 
-import static software.ulpgc.chess.domain.model.Color.*;
+import static software.ulpgc.chess.architecture.domain.model.Color.*;
 
 public enum Piece {
     WhitePawn('P'),

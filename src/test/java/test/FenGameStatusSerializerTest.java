@@ -6,11 +6,9 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
-import software.ulpgc.chess.adapters.FenGameStatusSerializer;
-import software.ulpgc.chess.domain.game.CastlingRights;
-import software.ulpgc.chess.domain.game.EnPassantRights;
-import software.ulpgc.chess.domain.game.GameStatus;
-import software.ulpgc.chess.domain.model.Color;
+import software.ulpgc.chess.Infraestructure.adapters.FenGameStatusDeserializer;
+import software.ulpgc.chess.Infraestructure.adapters.FenGameStatusSerializer;
+import software.ulpgc.chess.architecture.domain.game.GameStatus;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -30,7 +28,7 @@ public class FenGameStatusSerializerTest {
 
     /** Construye un GameStatus usando los mismos símbolos que acepta FenGameStatusDeserializer. */
     private static GameStatus status(String fen) {
-        return new software.ulpgc.chess.adapters.FenGameStatusDeserializer().deserialize(fen);
+        return new FenGameStatusDeserializer().deserialize(fen);
     }
 
     /** Devuelve solo el campo N-ésimo (0-based) del resultado serializado. */

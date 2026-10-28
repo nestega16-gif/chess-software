@@ -1,8 +1,8 @@
-package software.ulpgc.chess.domain.game;
+package software.ulpgc.chess.architecture.domain.game;
 
 
-import software.ulpgc.chess.domain.model.Board;
-import software.ulpgc.chess.domain.model.Color;
+import software.ulpgc.chess.architecture.domain.model.Board;
+import software.ulpgc.chess.architecture.domain.model.Color;
 
 public record Position(Board board, GameStatus gameStatus) {
     

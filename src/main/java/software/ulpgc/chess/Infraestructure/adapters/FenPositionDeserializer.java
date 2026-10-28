@@ -1,9 +1,9 @@
-package software.ulpgc.chess.adapters;
+package software.ulpgc.chess.Infraestructure.adapters;
 
-import software.ulpgc.chess.domain.game.GameStatus;
-import software.ulpgc.chess.domain.game.Position;
-import software.ulpgc.chess.domain.model.Board;
-import software.ulpgc.chess.ports.PositionDeserializer;
+import software.ulpgc.chess.architecture.domain.game.GameStatus;
+import software.ulpgc.chess.architecture.domain.game.Position;
+import software.ulpgc.chess.architecture.domain.model.Board;
+import software.ulpgc.chess.architecture.ports.PositionDeserializer;
 
 public class FenPositionDeserializer implements PositionDeserializer {
 
