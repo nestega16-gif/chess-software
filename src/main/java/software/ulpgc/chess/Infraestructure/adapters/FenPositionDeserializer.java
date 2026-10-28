@@ -11,7 +11,7 @@ public class FenPositionDeserializer implements PositionDeserializer {
     public Position deserialize(String position) {
         String[] positionParts = position.split(" ", 2);
         String board = positionParts[0]; String gameStatus = positionParts[1];
-        return new Position(deserializeBoard(board), deserializeGamestatus(gameStatus));
+        return Position.of(deserializeBoard(board), deserializeGamestatus(gameStatus));
     }
 
     private Board deserializeBoard(String board) {

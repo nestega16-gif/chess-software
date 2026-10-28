@@ -21,7 +21,7 @@ public class FenBoardDeserializer implements BoardDeserializer {
         Map<Square, Piece> piecesAtBoard = new HashMap<>();
         IntStream.range(0, BOARD_SIZE_ZERO_BASED)
                 .forEach(i -> placeRank(piecesAtBoard, boardPieces[i], BOARD_SIZE_ZERO_BASED - i -1));
-        return new Board(piecesAtBoard);
+        return Board.from(piecesAtBoard);
     }
 
     private void placeRank(Map<Square, Piece> piecesAtBoard, String rowPieces, int rankValue) {
@@ -33,7 +33,7 @@ public class FenBoardDeserializer implements BoardDeserializer {
     }
 
     private void placePiece(Map<Square, Piece> piecesAtBoard, char piece, int rankValue, int fileValue) {
-        piecesAtBoard.put(Square.of(rankValue,fileValue), Piece.fromSymbol(piece));
+        piecesAtBoard.put(Square.of(rankValue,fileValue), Piece.from(piece));
     }
 
 

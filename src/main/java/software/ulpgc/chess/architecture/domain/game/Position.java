@@ -5,7 +5,11 @@ import software.ulpgc.chess.architecture.domain.model.Board;
 import software.ulpgc.chess.architecture.domain.model.Color;
 
 public record Position(Board board, GameStatus gameStatus) {
-    
+
+    public static Position of(Board board, GameStatus gameStatus) {
+        return new Position(board, gameStatus);
+    }
+
     // todo --> reevaluate the GameStatus --> cambia la firma
     public Position move(Board newBoard) {
         Color updatedActiveColor = updateColor(gameStatus.activeColor());

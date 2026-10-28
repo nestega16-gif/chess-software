@@ -12,13 +12,13 @@ public class FenGameStatusDeserializer implements GameStatusDeserializer {
     public GameStatus deserialize(String value) { return deserialize(value.split(" ")); }
 
     private GameStatus deserialize(String[] fenFields) {
-        Color activeColor = Color.fromSymbol(fenFields[0].charAt(0));
-        CastlingRights castlingRights = new CastlingRights(fenFields[1].toCharArray());
+        Color activeColor = Color.from(fenFields[0].charAt(0));
+        CastlingRights castlingRights = CastlingRights.from(fenFields[1]);
         EnPassantRights enPassantRights = EnPassantRights.fromSymbol(fenFields[2]);
         int halfmoveClock = Integer.parseInt(fenFields[3]);
         int turn = Integer.parseInt(fenFields[4]);
 
-        return new GameStatus(activeColor, castlingRights, enPassantRights, halfmoveClock, turn);
+        return GameStatus.of(activeColor, castlingRights, enPassantRights, halfmoveClock, turn);
     }
 
 

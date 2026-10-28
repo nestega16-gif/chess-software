@@ -2,7 +2,7 @@ package software.ulpgc.chess.architecture.domain.model;
 
 public record Square(File file, Rank rank) {
 
-    public static Square at(String square) {
+    public static Square from(String square) {
         return new Square(toFile(square.charAt(0)), toRank(square.charAt(1)));
     }
 
@@ -13,8 +13,8 @@ public record Square(File file, Rank rank) {
     public String getNotation() {return String.format("%s%d", file.getSymbol(), rank.getValue()); }
 
     private static File toFile(char symbol) {
-        return File.fromSymbol(symbol);
+        return File.from(symbol);
     }
 
-    private static Rank toRank(char value) { return Rank.fromValue(Character.getNumericValue(value)); }
+    private static Rank toRank(char value) { return Rank.from(Character.getNumericValue(value)); }
 }

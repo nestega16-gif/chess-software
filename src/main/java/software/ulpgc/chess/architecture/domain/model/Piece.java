@@ -26,7 +26,7 @@ public enum Piece {
 
     public char getSymbol() { return symbol; }
 
-    public static Piece fromSymbol(char symbol) {
+    public static Piece from(char symbol) {
         return EnumSet.allOf(Piece.class).stream().filter(p -> p.symbol == symbol).findFirst().orElse(null);
     }
 
