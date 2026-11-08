@@ -17,7 +17,7 @@ public class FenGameStatusSerializer implements GameStatusSerializer {
                 serialize(gameStatus.castlingRights()),
                 serialize(gameStatus.enPassantRights()),
                 gameStatus.halfmoveClock(),
-                gameStatus.turn()
+                gameStatus.fullmoveNumber()
         );
     }
 

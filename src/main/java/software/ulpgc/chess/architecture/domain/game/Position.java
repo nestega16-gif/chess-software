@@ -11,14 +11,8 @@ public record Position(Board board, GameStatus gameStatus) {
     }
 
     // todo --> reevaluate the GameStatus --> cambia la firma
-    public Position move(Board newBoard) {
-        Color updatedActiveColor = updateColor(gameStatus.activeColor());
-        CastlingRights updatedCastlingRights = updateCastlingRights();
-        EnPassantRights updatedEnPassantRights = updateEnPassantRights();
-        int updatedHalfmoveClock = updateHalfmoveClock();
-        int updatedTurn = updateTurn();
-
-        return new Position(newBoard, new GameStatus(updatedActiveColor, updatedCastlingRights, updatedEnPassantRights, updatedHalfmoveClock, updatedTurn));
+    public Position move(Board board, GameStatus gameStatus) {
+        return of(board,gameStatus);
     }
 
     private int updateHalfmoveClock() {
@@ -41,6 +35,6 @@ public record Position(Board board, GameStatus gameStatus) {
 
 
     private int updateTurn() {
-        return gameStatus.turn() + 1;
+        return gameStatus.fullmoveNumber() + 1;
     }
 }

@@ -16,9 +16,9 @@ public class FenGameStatusDeserializer implements GameStatusDeserializer {
         CastlingRights castlingRights = CastlingRights.from(fenFields[1]);
         EnPassantRights enPassantRights = EnPassantRights.fromSymbol(fenFields[2]);
         int halfmoveClock = Integer.parseInt(fenFields[3]);
-        int turn = Integer.parseInt(fenFields[4]);
+        int fullmoveNumber = Integer.parseInt(fenFields[4]);
 
-        return GameStatus.of(activeColor, castlingRights, enPassantRights, halfmoveClock, turn);
+        return GameStatus.of(activeColor, castlingRights, enPassantRights, halfmoveClock, fullmoveNumber);
     }
 
 
