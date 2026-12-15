@@ -5,7 +5,6 @@ import software.ulpgc.chess.architecture.model.board.Piece;
 import software.ulpgc.chess.architecture.model.board.Rank;
 import software.ulpgc.chess.architecture.model.board.Square;
 
-import java.util.HashMap;
 import java.util.Map;
 
 public record Board(Map<Square, Piece> pieces) {
@@ -63,9 +62,8 @@ public record Board(Map<Square, Piece> pieces) {
     }
 
     public Board move(Square from, Square to) {
-        Map<Square, Piece> updatedPieces = new HashMap<>(Map.copyOf(pieces));
-        updatedPieces.put(to, updatedPieces.remove(from));
-        return new Board(updatedPieces);
+        pieces.put(to, pieces.remove(from));
+        return new Board(Map.copyOf(pieces));
     }
 
     public Board move(String from, String to) {
@@ -75,22 +73,20 @@ public record Board(Map<Square, Piece> pieces) {
     public Board move(Move move) { return move(move.from(), move.to()); }
 
     public Board with(Square square, Piece piece) {
-        Map<Square, Piece> updatedPieces = new HashMap<>(Map.copyOf(pieces));
-        updatedPieces.put(square, piece);
-        return new Board(updatedPieces);
+        pieces.put(square, piece);
+        return new Board(Map.copyOf(pieces));
     }
 
     public Board without(Square square) {
-        Map<Square, Piece> updatedPieces = new HashMap<>(Map.copyOf(pieces));
-        updatedPieces.remove(square);
-        return new Board(updatedPieces);
+        pieces.remove(square);
+        return new Board(Map.copyOf(pieces));
     }
 
     public boolean isPathClear(Move move) { return isPathClear(move.from(), move.to()); }
 
     public boolean isPathClear(Square from, Square to) {
-        if(from.equals(to)) return true;
-        return isPathClear(towards(from,to), to);
+        if (towards(from, to).equals(to)) return true;
+        return !pieces.containsKey(towards(from, to)) && isPathClear(towards(from, to), to);
     }
 
     private Square towards(Square from, Square to) {

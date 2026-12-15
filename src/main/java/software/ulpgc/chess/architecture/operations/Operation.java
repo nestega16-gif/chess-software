@@ -1,5 +1,5 @@
 package software.ulpgc.chess.architecture.operations;
 
-public interface Operation {
-    public void execute();
+public interface Operation<I,O> {
+    O execute(I input);
 }
