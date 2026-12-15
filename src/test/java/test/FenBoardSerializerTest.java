@@ -8,11 +8,11 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import software.ulpgc.chess.Infraestructure.adapters.FenBoardDeserializer;
 import software.ulpgc.chess.Infraestructure.adapters.FenBoardSerializer;
-import software.ulpgc.chess.architecture.domain.model.Board;
-import software.ulpgc.chess.architecture.domain.model.File;
-import software.ulpgc.chess.architecture.domain.model.Piece;
-import software.ulpgc.chess.architecture.domain.model.Rank;
-import software.ulpgc.chess.architecture.domain.model.Square;
+import software.ulpgc.chess.architecture.model.Board;
+import software.ulpgc.chess.architecture.model.board.File;
+import software.ulpgc.chess.architecture.model.board.PieceType;
+import software.ulpgc.chess.architecture.model.board.Rank;
+import software.ulpgc.chess.architecture.model.board.Square;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -33,7 +33,7 @@ public class FenBoardSerializerTest {
     // Helper: construye un Board a partir de entradas clave-valor
     // -------------------------------------------------------------------------
 
-    private static Board boardWith(Map<Square, Piece> pieces) {
+    private static Board boardWith(Map<Square, PieceType> pieces) {
         return new Board(pieces);
     }
 
@@ -103,8 +103,8 @@ public class FenBoardSerializerTest {
         @Test
         @DisplayName("Debe serializar un tablero con una sola pieza (rey blanco en e1)")
         void should_serialize_single_piece_white_king_e1() {
-            Map<Square, Piece> pieces = new HashMap<>();
-            pieces.put(square('e', 1), Piece.WhiteKing);
+            Map<Square, PieceType> pieces = new HashMap<>();
+            pieces.put(square('e', 1), PieceType.WhiteKing);
             Board board = boardWith(pieces);
 
             String result = serializer.serialize(board);
@@ -115,8 +115,8 @@ public class FenBoardSerializerTest {
         @Test
         @DisplayName("Debe serializar una pieza en la esquina a8")
         void should_serialize_piece_at_corner_a8() {
-            Map<Square, Piece> pieces = new HashMap<>();
-            pieces.put(square('a', 8), Piece.BlackRook);
+            Map<Square, PieceType> pieces = new HashMap<>();
+            pieces.put(square('a', 8), PieceType.BlackRook);
             Board board = boardWith(pieces);
 
             String result = serializer.serialize(board);
@@ -127,8 +127,8 @@ public class FenBoardSerializerTest {
         @Test
         @DisplayName("Debe serializar una pieza en la esquina h8")
         void should_serialize_piece_at_corner_h8() {
-            Map<Square, Piece> pieces = new HashMap<>();
-            pieces.put(square('h', 8), Piece.BlackRook);
+            Map<Square, PieceType> pieces = new HashMap<>();
+            pieces.put(square('h', 8), PieceType.BlackRook);
             Board board = boardWith(pieces);
 
             String result = serializer.serialize(board);
@@ -139,8 +139,8 @@ public class FenBoardSerializerTest {
         @Test
         @DisplayName("Debe serializar una pieza en la esquina a1")
         void should_serialize_piece_at_corner_a1() {
-            Map<Square, Piece> pieces = new HashMap<>();
-            pieces.put(square('a', 1), Piece.WhiteRook);
+            Map<Square, PieceType> pieces = new HashMap<>();
+            pieces.put(square('a', 1), PieceType.WhiteRook);
             Board board = boardWith(pieces);
 
             String result = serializer.serialize(board);
@@ -151,8 +151,8 @@ public class FenBoardSerializerTest {
         @Test
         @DisplayName("Debe serializar una pieza en la esquina h1")
         void should_serialize_piece_at_corner_h1() {
-            Map<Square, Piece> pieces = new HashMap<>();
-            pieces.put(square('h', 1), Piece.WhiteRook);
+            Map<Square, PieceType> pieces = new HashMap<>();
+            pieces.put(square('h', 1), PieceType.WhiteRook);
             Board board = boardWith(pieces);
 
             String result = serializer.serialize(board);
@@ -163,11 +163,11 @@ public class FenBoardSerializerTest {
         @Test
         @DisplayName("Debe serializar las cuatro esquinas correctamente (r6r/8/8/8/8/8/8/R6R)")
         void should_serialize_pieces_at_all_four_corners() {
-            Map<Square, Piece> pieces = new HashMap<>();
-            pieces.put(square('a', 8), Piece.BlackRook);
-            pieces.put(square('h', 8), Piece.BlackRook);
-            pieces.put(square('a', 1), Piece.WhiteRook);
-            pieces.put(square('h', 1), Piece.WhiteRook);
+            Map<Square, PieceType> pieces = new HashMap<>();
+            pieces.put(square('a', 8), PieceType.BlackRook);
+            pieces.put(square('h', 8), PieceType.BlackRook);
+            pieces.put(square('a', 1), PieceType.WhiteRook);
+            pieces.put(square('h', 1), PieceType.WhiteRook);
             Board board = boardWith(pieces);
 
             String result = serializer.serialize(board);
@@ -266,8 +266,8 @@ public class FenBoardSerializerTest {
         })
         @DisplayName("Debe usar el símbolo FEN correcto para cada tipo de pieza")
         void should_use_correct_fen_symbol_for_each_piece(String pieceName, char expectedSymbol) {
-            Map<Square, Piece> pieces = new HashMap<>();
-            pieces.put(square('a', 8), Piece.valueOf(pieceName.trim()));
+            Map<Square, PieceType> pieces = new HashMap<>();
+            pieces.put(square('a', 8), PieceType.valueOf(pieceName.trim()));
             Board board = boardWith(pieces);
 
             String result = serializer.serialize(board);
@@ -298,8 +298,8 @@ public class FenBoardSerializerTest {
         @Test
         @DisplayName("Debe agrupar las casillas vacías antes de una pieza (4K3 → rey en e1)")
         void should_group_empty_squares_before_piece() {
-            Map<Square, Piece> pieces = new HashMap<>();
-            pieces.put(square('e', 1), Piece.WhiteKing);
+            Map<Square, PieceType> pieces = new HashMap<>();
+            pieces.put(square('e', 1), PieceType.WhiteKing);
             Board board = boardWith(pieces);
 
             String result = serializer.serialize(board);
@@ -311,8 +311,8 @@ public class FenBoardSerializerTest {
         @Test
         @DisplayName("Debe agrupar las casillas vacías después de una pieza (K7 → rey en a8)")
         void should_group_empty_squares_after_piece() {
-            Map<Square, Piece> pieces = new HashMap<>();
-            pieces.put(square('a', 8), Piece.WhiteKing);
+            Map<Square, PieceType> pieces = new HashMap<>();
+            pieces.put(square('a', 8), PieceType.WhiteKing);
             Board board = boardWith(pieces);
 
             String result = serializer.serialize(board);
@@ -324,9 +324,9 @@ public class FenBoardSerializerTest {
         @Test
         @DisplayName("Debe agrupar casillas vacías entre piezas (r6r)")
         void should_group_empty_squares_between_pieces() {
-            Map<Square, Piece> pieces = new HashMap<>();
-            pieces.put(square('a', 8), Piece.BlackRook);
-            pieces.put(square('h', 8), Piece.BlackRook);
+            Map<Square, PieceType> pieces = new HashMap<>();
+            pieces.put(square('a', 8), PieceType.BlackRook);
+            pieces.put(square('h', 8), PieceType.BlackRook);
             Board board = boardWith(pieces);
 
             String result = serializer.serialize(board);
@@ -338,11 +338,11 @@ public class FenBoardSerializerTest {
         @Test
         @DisplayName("Debe agrupar correctamente vacíos alternados con piezas (1p1p1p1p)")
         void should_group_alternating_empty_and_piece() {
-            Map<Square, Piece> pieces = new HashMap<>();
-            pieces.put(square('b', 8), Piece.BlackPawn);
-            pieces.put(square('d', 8), Piece.BlackPawn);
-            pieces.put(square('f', 8), Piece.BlackPawn);
-            pieces.put(square('h', 8), Piece.BlackPawn);
+            Map<Square, PieceType> pieces = new HashMap<>();
+            pieces.put(square('b', 8), PieceType.BlackPawn);
+            pieces.put(square('d', 8), PieceType.BlackPawn);
+            pieces.put(square('f', 8), PieceType.BlackPawn);
+            pieces.put(square('h', 8), PieceType.BlackPawn);
             Board board = boardWith(pieces);
 
             String result = serializer.serialize(board);
@@ -354,11 +354,11 @@ public class FenBoardSerializerTest {
         @Test
         @DisplayName("Debe agrupar correctamente piezas alternadas con vacíos (p1p1p1p1)")
         void should_group_piece_then_alternating_empty() {
-            Map<Square, Piece> pieces = new HashMap<>();
-            pieces.put(square('a', 8), Piece.BlackPawn);
-            pieces.put(square('c', 8), Piece.BlackPawn);
-            pieces.put(square('e', 8), Piece.BlackPawn);
-            pieces.put(square('g', 8), Piece.BlackPawn);
+            Map<Square, PieceType> pieces = new HashMap<>();
+            pieces.put(square('a', 8), PieceType.BlackPawn);
+            pieces.put(square('c', 8), PieceType.BlackPawn);
+            pieces.put(square('e', 8), PieceType.BlackPawn);
+            pieces.put(square('g', 8), PieceType.BlackPawn);
             Board board = boardWith(pieces);
 
             String result = serializer.serialize(board);
@@ -379,8 +379,8 @@ public class FenBoardSerializerTest {
         @Test
         @DisplayName("Una pieza en rank 8 debe aparecer en la primera sección del FEN")
         void should_place_rank8_piece_first() {
-            Map<Square, Piece> pieces = new HashMap<>();
-            pieces.put(square('a', 8), Piece.BlackKing);
+            Map<Square, PieceType> pieces = new HashMap<>();
+            pieces.put(square('a', 8), PieceType.BlackKing);
             Board board = boardWith(pieces);
 
             String result = serializer.serialize(board);
@@ -391,8 +391,8 @@ public class FenBoardSerializerTest {
         @Test
         @DisplayName("Una pieza en rank 1 debe aparecer en la última sección del FEN")
         void should_place_rank1_piece_last() {
-            Map<Square, Piece> pieces = new HashMap<>();
-            pieces.put(square('a', 1), Piece.WhiteKing);
+            Map<Square, PieceType> pieces = new HashMap<>();
+            pieces.put(square('a', 1), PieceType.WhiteKing);
             Board board = boardWith(pieces);
 
             String result = serializer.serialize(board);
@@ -403,10 +403,10 @@ public class FenBoardSerializerTest {
         @Test
         @DisplayName("Piezas en distintas filas deben aparecer en el orden correcto")
         void should_order_ranks_correctly() {
-            Map<Square, Piece> pieces = new HashMap<>();
-            pieces.put(square('a', 8), Piece.BlackRook);   // rank 8 → sección 0
-            pieces.put(square('a', 4), Piece.WhiteQueen);  // rank 4 → sección 4
-            pieces.put(square('a', 1), Piece.WhiteRook);   // rank 1 → sección 7
+            Map<Square, PieceType> pieces = new HashMap<>();
+            pieces.put(square('a', 8), PieceType.BlackRook);   // rank 8 → sección 0
+            pieces.put(square('a', 4), PieceType.WhiteQueen);  // rank 4 → sección 4
+            pieces.put(square('a', 1), PieceType.WhiteRook);   // rank 1 → sección 7
             Board board = boardWith(pieces);
 
             String[] ranks = serializer.serialize(board).split("/");
@@ -464,9 +464,9 @@ public class FenBoardSerializerTest {
         @Test
         @DisplayName("Debe serializar correctamente un tablero con solo los dos reyes")
         void should_serialize_two_kings_only() {
-            Map<Square, Piece> pieces = new HashMap<>();
-            pieces.put(square('e', 8), Piece.BlackKing);
-            pieces.put(square('e', 1), Piece.WhiteKing);
+            Map<Square, PieceType> pieces = new HashMap<>();
+            pieces.put(square('e', 8), PieceType.BlackKing);
+            pieces.put(square('e', 1), PieceType.WhiteKing);
             Board board = boardWith(pieces);
 
             String result = serializer.serialize(board);

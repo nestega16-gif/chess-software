@@ -8,7 +8,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import software.ulpgc.chess.Infraestructure.adapters.FenPositionDeserializer;
 import software.ulpgc.chess.Infraestructure.adapters.FenPositionSerializer;
-import software.ulpgc.chess.architecture.domain.game.Position;
+import software.ulpgc.chess.architecture.model.Position;
 
 import static org.junit.jupiter.api.Assertions.*;
 

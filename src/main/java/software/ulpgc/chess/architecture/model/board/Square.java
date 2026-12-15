@@ -1,4 +1,4 @@
-package software.ulpgc.chess.architecture.domain.model;
+package software.ulpgc.chess.architecture.model.board;
 
 public record Square(File file, Rank rank) {
 

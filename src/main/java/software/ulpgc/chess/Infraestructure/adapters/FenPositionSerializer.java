@@ -1,7 +1,6 @@
 package software.ulpgc.chess.Infraestructure.adapters;
 
-import software.ulpgc.chess.architecture.domain.game.Position;
-import software.ulpgc.chess.architecture.ports.PositionSerializer;
+import software.ulpgc.chess.architecture.model.Position;
 
 public class FenPositionSerializer implements PositionSerializer {
     @Override

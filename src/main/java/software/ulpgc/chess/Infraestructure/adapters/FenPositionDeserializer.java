@@ -1,9 +1,8 @@
 package software.ulpgc.chess.Infraestructure.adapters;
 
-import software.ulpgc.chess.architecture.domain.game.GameStatus;
-import software.ulpgc.chess.architecture.domain.game.Position;
-import software.ulpgc.chess.architecture.domain.model.Board;
-import software.ulpgc.chess.architecture.ports.PositionDeserializer;
+import software.ulpgc.chess.architecture.model.State;
+import software.ulpgc.chess.architecture.model.Position;
+import software.ulpgc.chess.architecture.model.Board;
 
 public class FenPositionDeserializer implements PositionDeserializer {
 
@@ -19,7 +18,7 @@ public class FenPositionDeserializer implements PositionDeserializer {
         return fenBoardDeserializer.deserialize(board);
     }
 
-    private GameStatus deserializeGamestatus(String gameStatus) {
+    private State deserializeGamestatus(String gameStatus) {
         FenGameStatusDeserializer fenGameStatusDeserializer = new FenGameStatusDeserializer();
         return fenGameStatusDeserializer.deserialize(gameStatus);
     }

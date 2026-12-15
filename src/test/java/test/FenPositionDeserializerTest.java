@@ -7,13 +7,13 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import software.ulpgc.chess.Infraestructure.adapters.FenPositionDeserializer;
-import software.ulpgc.chess.architecture.domain.game.CastlingRightsType;
-import software.ulpgc.chess.architecture.domain.game.Position;
-import software.ulpgc.chess.architecture.domain.model.Color;
-import software.ulpgc.chess.architecture.domain.model.File;
-import software.ulpgc.chess.architecture.domain.model.Piece;
-import software.ulpgc.chess.architecture.domain.model.Rank;
-import software.ulpgc.chess.architecture.domain.model.Square;
+import software.ulpgc.chess.architecture.model.state.CastlingRightsType;
+import software.ulpgc.chess.architecture.model.Position;
+import software.ulpgc.chess.architecture.model.Color;
+import software.ulpgc.chess.architecture.model.board.File;
+import software.ulpgc.chess.architecture.model.board.PieceType;
+import software.ulpgc.chess.architecture.model.board.Rank;
+import software.ulpgc.chess.architecture.model.board.Square;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -159,14 +159,14 @@ public class FenPositionDeserializerTest {
             assertNotNull(position);
             var pieces = position.board().pieces();
 
-            assertEquals(Piece.WhiteRook,   pieces.get(square('a', 1)));
-            assertEquals(Piece.WhiteKnight, pieces.get(square('b', 1)));
-            assertEquals(Piece.WhiteBishop, pieces.get(square('c', 1)));
-            assertEquals(Piece.WhiteQueen,  pieces.get(square('d', 1)));
-            assertEquals(Piece.WhiteKing,   pieces.get(square('e', 1)));
-            assertEquals(Piece.WhiteBishop, pieces.get(square('f', 1)));
-            assertEquals(Piece.WhiteKnight, pieces.get(square('g', 1)));
-            assertEquals(Piece.WhiteRook,   pieces.get(square('h', 1)));
+            assertEquals(PieceType.WhiteRook,   pieces.get(square('a', 1)));
+            assertEquals(PieceType.WhiteKnight, pieces.get(square('b', 1)));
+            assertEquals(PieceType.WhiteBishop, pieces.get(square('c', 1)));
+            assertEquals(PieceType.WhiteQueen,  pieces.get(square('d', 1)));
+            assertEquals(PieceType.WhiteKing,   pieces.get(square('e', 1)));
+            assertEquals(PieceType.WhiteBishop, pieces.get(square('f', 1)));
+            assertEquals(PieceType.WhiteKnight, pieces.get(square('g', 1)));
+            assertEquals(PieceType.WhiteRook,   pieces.get(square('h', 1)));
         }
 
         @Test
@@ -177,14 +177,14 @@ public class FenPositionDeserializerTest {
             assertNotNull(position);
             var pieces = position.board().pieces();
 
-            assertEquals(Piece.BlackRook,   pieces.get(square('a', 8)));
-            assertEquals(Piece.BlackKnight, pieces.get(square('b', 8)));
-            assertEquals(Piece.BlackBishop, pieces.get(square('c', 8)));
-            assertEquals(Piece.BlackQueen,  pieces.get(square('d', 8)));
-            assertEquals(Piece.BlackKing,   pieces.get(square('e', 8)));
-            assertEquals(Piece.BlackBishop, pieces.get(square('f', 8)));
-            assertEquals(Piece.BlackKnight, pieces.get(square('g', 8)));
-            assertEquals(Piece.BlackRook,   pieces.get(square('h', 8)));
+            assertEquals(PieceType.BlackRook,   pieces.get(square('a', 8)));
+            assertEquals(PieceType.BlackKnight, pieces.get(square('b', 8)));
+            assertEquals(PieceType.BlackBishop, pieces.get(square('c', 8)));
+            assertEquals(PieceType.BlackQueen,  pieces.get(square('d', 8)));
+            assertEquals(PieceType.BlackKing,   pieces.get(square('e', 8)));
+            assertEquals(PieceType.BlackBishop, pieces.get(square('f', 8)));
+            assertEquals(PieceType.BlackKnight, pieces.get(square('g', 8)));
+            assertEquals(PieceType.BlackRook,   pieces.get(square('h', 8)));
         }
     }
 
@@ -206,7 +206,7 @@ public class FenPositionDeserializerTest {
             assertNotNull(position);
             assertEquals(1, position.board().pieces().size(),
                     "Solo debe haber 1 pieza (el rey blanco)");
-            assertEquals(Piece.WhiteKing, position.board().pieces().get(square('e', 1)));
+            assertEquals(PieceType.WhiteKing, position.board().pieces().get(square('e', 1)));
         }
 
         @Test
@@ -241,7 +241,7 @@ public class FenPositionDeserializerTest {
 
             assertNotNull(position);
             // Board
-            assertEquals(Piece.WhitePawn, position.board().pieces().get(square('e', 4)));
+            assertEquals(PieceType.WhitePawn, position.board().pieces().get(square('e', 4)));
             assertNull(position.board().pieces().get(square('e', 2)),
                     "e2 debe estar vacía tras 1.e4");
             // Status
@@ -265,9 +265,9 @@ public class FenPositionDeserializerTest {
             assertEquals(2, position.gameStatus().halfmoveClock());
             assertEquals(3, position.gameStatus().turn());
             // Caballo negro en c6
-            assertEquals(Piece.BlackKnight, position.board().pieces().get(square('c', 6)));
+            assertEquals(PieceType.BlackKnight, position.board().pieces().get(square('c', 6)));
             // Caballo blanco en f3
-            assertEquals(Piece.WhiteKnight, position.board().pieces().get(square('f', 3)));
+            assertEquals(PieceType.WhiteKnight, position.board().pieces().get(square('f', 3)));
         }
 
         @Test
@@ -279,9 +279,9 @@ public class FenPositionDeserializerTest {
 
             assertNotNull(position);
             assertEquals(3, position.board().pieces().size());
-            assertEquals(Piece.WhiteKing,  position.board().pieces().get(square('e', 3)));
-            assertEquals(Piece.WhitePawn,  position.board().pieces().get(square('e', 2)));
-            assertEquals(Piece.BlackKing,  position.board().pieces().get(square('e', 1)));
+            assertEquals(PieceType.WhiteKing,  position.board().pieces().get(square('e', 3)));
+            assertEquals(PieceType.WhitePawn,  position.board().pieces().get(square('e', 2)));
+            assertEquals(PieceType.BlackKing,  position.board().pieces().get(square('e', 1)));
             // Status
             assertEquals(Color.White, position.gameStatus().activeColor());
             assertTrue(position.gameStatus().castlingRights().castlingRightsTypes().isEmpty());

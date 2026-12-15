@@ -8,7 +8,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import software.ulpgc.chess.Infraestructure.adapters.FenGameStatusDeserializer;
 import software.ulpgc.chess.Infraestructure.adapters.FenGameStatusSerializer;
-import software.ulpgc.chess.architecture.domain.game.GameStatus;
+import software.ulpgc.chess.architecture.model.State;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -27,7 +27,7 @@ public class FenGameStatusSerializerTest {
     // -------------------------------------------------------------------------
 
     /** Construye un GameStatus usando los mismos símbolos que acepta FenGameStatusDeserializer. */
-    private static GameStatus status(String fen) {
+    private static State status(String fen) {
         return new FenGameStatusDeserializer().deserialize(fen);
     }
 
@@ -339,7 +339,7 @@ public class FenGameStatusSerializerTest {
         })
         @DisplayName("serialize(deserialize(fen)) debe devolver el mismo string FEN de status")
         void should_round_trip_status_fen(String expectedFen) {
-            GameStatus gameStatus = status(expectedFen);
+            State gameStatus = status(expectedFen);
             String result = serializer.serialize(gameStatus);
 
             assertEquals(expectedFen, result,

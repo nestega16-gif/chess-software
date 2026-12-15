@@ -7,11 +7,11 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import software.ulpgc.chess.Infraestructure.adapters.FenBoardDeserializer;
-import software.ulpgc.chess.architecture.domain.model.Board;
-import software.ulpgc.chess.architecture.domain.model.File;
-import software.ulpgc.chess.architecture.domain.model.Piece;
-import software.ulpgc.chess.architecture.domain.model.Rank;
-import software.ulpgc.chess.architecture.domain.model.Square;
+import software.ulpgc.chess.architecture.model.Board;
+import software.ulpgc.chess.architecture.model.board.File;
+import software.ulpgc.chess.architecture.model.board.PieceType;
+import software.ulpgc.chess.architecture.model.board.Rank;
+import software.ulpgc.chess.architecture.model.board.Square;
 
 import java.util.Map;
 
@@ -81,7 +81,7 @@ public class FenBoardDeserializerTest {
 
             assertNotNull(board);
             assertEquals(1, board.pieces().size(), "Debe haber exactamente 1 pieza en el tablero");
-            assertEquals(Piece.WhiteKing, board.pieces().get(square(File.E, Rank.R1)));
+            assertEquals(PieceType.WhiteKing, board.pieces().get(square(File.E, Rank.R1)));
         }
 
         @Test
@@ -93,10 +93,10 @@ public class FenBoardDeserializerTest {
             assertNotNull(board);
             assertEquals(4, board.pieces().size());
 
-            assertEquals(Piece.BlackRook, board.pieces().get(square('a', 8)));
-            assertEquals(Piece.BlackRook, board.pieces().get(square('h', 8)));
-            assertEquals(Piece.WhiteRook, board.pieces().get(square('a', 1)));
-            assertEquals(Piece.WhiteRook, board.pieces().get(square('h', 1)));
+            assertEquals(PieceType.BlackRook, board.pieces().get(square('a', 8)));
+            assertEquals(PieceType.BlackRook, board.pieces().get(square('h', 8)));
+            assertEquals(PieceType.WhiteRook, board.pieces().get(square('a', 1)));
+            assertEquals(PieceType.WhiteRook, board.pieces().get(square('h', 1)));
         }
     }
 
@@ -121,16 +121,16 @@ public class FenBoardDeserializerTest {
             Board board = deserializer.deserialize(INITIAL_FEN);
 
             assertNotNull(board);
-            Map<Square, Piece> pieces = board.pieces();
+            Map<Square, PieceType> pieces = board.pieces();
 
-            assertEquals(Piece.WhiteRook, pieces.get(square('a', 1)));
-            assertEquals(Piece.WhiteKnight, pieces.get(square('b', 1)));
-            assertEquals(Piece.WhiteBishop, pieces.get(square('c', 1)));
-            assertEquals(Piece.WhiteQueen, pieces.get(square('d', 1)));
-            assertEquals(Piece.WhiteKing, pieces.get(square('e', 1)));
-            assertEquals(Piece.WhiteBishop, pieces.get(square('f', 1)));
-            assertEquals(Piece.WhiteKnight, pieces.get(square('g', 1)));
-            assertEquals(Piece.WhiteRook, pieces.get(square('h', 1)));
+            assertEquals(PieceType.WhiteRook, pieces.get(square('a', 1)));
+            assertEquals(PieceType.WhiteKnight, pieces.get(square('b', 1)));
+            assertEquals(PieceType.WhiteBishop, pieces.get(square('c', 1)));
+            assertEquals(PieceType.WhiteQueen, pieces.get(square('d', 1)));
+            assertEquals(PieceType.WhiteKing, pieces.get(square('e', 1)));
+            assertEquals(PieceType.WhiteBishop, pieces.get(square('f', 1)));
+            assertEquals(PieceType.WhiteKnight, pieces.get(square('g', 1)));
+            assertEquals(PieceType.WhiteRook, pieces.get(square('h', 1)));
         }
 
         @Test
@@ -139,10 +139,10 @@ public class FenBoardDeserializerTest {
             Board board = deserializer.deserialize(INITIAL_FEN);
 
             assertNotNull(board);
-            Map<Square, Piece> pieces = board.pieces();
+            Map<Square, PieceType> pieces = board.pieces();
 
             for (char file = 'a'; file <= 'h'; file++) {
-                assertEquals(Piece.WhitePawn, pieces.get(square(file, 2)),
+                assertEquals(PieceType.WhitePawn, pieces.get(square(file, 2)),
                         "Debe haber un peón blanco en " + file + "2");
             }
         }
@@ -153,16 +153,16 @@ public class FenBoardDeserializerTest {
             Board board = deserializer.deserialize(INITIAL_FEN);
 
             assertNotNull(board);
-            Map<Square, Piece> pieces = board.pieces();
+            Map<Square, PieceType> pieces = board.pieces();
 
-            assertEquals(Piece.BlackRook, pieces.get(square('a', 8)));
-            assertEquals(Piece.BlackKnight, pieces.get(square('b', 8)));
-            assertEquals(Piece.BlackBishop, pieces.get(square('c', 8)));
-            assertEquals(Piece.BlackQueen, pieces.get(square('d', 8)));
-            assertEquals(Piece.BlackKing, pieces.get(square('e', 8)));
-            assertEquals(Piece.BlackBishop, pieces.get(square('f', 8)));
-            assertEquals(Piece.BlackKnight, pieces.get(square('g', 8)));
-            assertEquals(Piece.BlackRook, pieces.get(square('h', 8)));
+            assertEquals(PieceType.BlackRook, pieces.get(square('a', 8)));
+            assertEquals(PieceType.BlackKnight, pieces.get(square('b', 8)));
+            assertEquals(PieceType.BlackBishop, pieces.get(square('c', 8)));
+            assertEquals(PieceType.BlackQueen, pieces.get(square('d', 8)));
+            assertEquals(PieceType.BlackKing, pieces.get(square('e', 8)));
+            assertEquals(PieceType.BlackBishop, pieces.get(square('f', 8)));
+            assertEquals(PieceType.BlackKnight, pieces.get(square('g', 8)));
+            assertEquals(PieceType.BlackRook, pieces.get(square('h', 8)));
         }
 
         @Test
@@ -171,10 +171,10 @@ public class FenBoardDeserializerTest {
             Board board = deserializer.deserialize(INITIAL_FEN);
 
             assertNotNull(board);
-            Map<Square, Piece> pieces = board.pieces();
+            Map<Square, PieceType> pieces = board.pieces();
 
             for (char file = 'a'; file <= 'h'; file++) {
-                assertEquals(Piece.BlackPawn, pieces.get(square(file, 7)),
+                assertEquals(PieceType.BlackPawn, pieces.get(square(file, 7)),
                         "Debe haber un peón negro en " + file + "7");
             }
         }
@@ -185,7 +185,7 @@ public class FenBoardDeserializerTest {
             Board board = deserializer.deserialize(INITIAL_FEN);
 
             assertNotNull(board);
-            Map<Square, Piece> pieces = board.pieces();
+            Map<Square, PieceType> pieces = board.pieces();
 
             for (int rank = 3; rank <= 6; rank++) {
                 for (char file = 'a'; file <= 'h'; file++) {
@@ -216,7 +216,7 @@ public class FenBoardDeserializerTest {
                 "k, BlackKing"
         })
         @DisplayName("Debe mapear correctamente cada símbolo de pieza individual en FEN")
-        void should_map_each_piece_symbol_correctly(char symbol, Piece expectedPiece) {
+        void should_map_each_piece_symbol_correctly(char symbol, PieceType expectedPiece) {
             String fen = symbol + "7/8/8/8/8/8/8/8";
             Board board = deserializer.deserialize(fen);
 
@@ -233,12 +233,12 @@ public class FenBoardDeserializerTest {
 
             assertNotNull(board);
             assertEquals(6, board.pieces().size());
-            assertEquals(Piece.WhitePawn, board.pieces().get(square('a', 1)));
-            assertEquals(Piece.WhiteRook, board.pieces().get(square('b', 1)));
-            assertEquals(Piece.WhiteKnight, board.pieces().get(square('c', 1)));
-            assertEquals(Piece.WhiteBishop, board.pieces().get(square('d', 1)));
-            assertEquals(Piece.WhiteQueen, board.pieces().get(square('e', 1)));
-            assertEquals(Piece.WhiteKing, board.pieces().get(square('f', 1)));
+            assertEquals(PieceType.WhitePawn, board.pieces().get(square('a', 1)));
+            assertEquals(PieceType.WhiteRook, board.pieces().get(square('b', 1)));
+            assertEquals(PieceType.WhiteKnight, board.pieces().get(square('c', 1)));
+            assertEquals(PieceType.WhiteBishop, board.pieces().get(square('d', 1)));
+            assertEquals(PieceType.WhiteQueen, board.pieces().get(square('e', 1)));
+            assertEquals(PieceType.WhiteKing, board.pieces().get(square('f', 1)));
         }
 
         @Test
@@ -249,12 +249,12 @@ public class FenBoardDeserializerTest {
 
             assertNotNull(board);
             assertEquals(6, board.pieces().size());
-            assertEquals(Piece.BlackPawn, board.pieces().get(square('a', 8)));
-            assertEquals(Piece.BlackRook, board.pieces().get(square('b', 8)));
-            assertEquals(Piece.BlackKnight, board.pieces().get(square('c', 8)));
-            assertEquals(Piece.BlackBishop, board.pieces().get(square('d', 8)));
-            assertEquals(Piece.BlackQueen, board.pieces().get(square('e', 8)));
-            assertEquals(Piece.BlackKing, board.pieces().get(square('f', 8)));
+            assertEquals(PieceType.BlackPawn, board.pieces().get(square('a', 8)));
+            assertEquals(PieceType.BlackRook, board.pieces().get(square('b', 8)));
+            assertEquals(PieceType.BlackKnight, board.pieces().get(square('c', 8)));
+            assertEquals(PieceType.BlackBishop, board.pieces().get(square('d', 8)));
+            assertEquals(PieceType.BlackQueen, board.pieces().get(square('e', 8)));
+            assertEquals(PieceType.BlackKing, board.pieces().get(square('f', 8)));
         }
     }
 
@@ -273,7 +273,7 @@ public class FenBoardDeserializerTest {
             assertEquals(32, board.pieces().size());
 
             // e4 tiene un peón blanco y e2 está vacío
-            assertEquals(Piece.WhitePawn, board.pieces().get(square('e', 4)));
+            assertEquals(PieceType.WhitePawn, board.pieces().get(square('e', 4)));
             assertNull(board.pieces().get(square('e', 2)));
         }
 
@@ -287,11 +287,11 @@ public class FenBoardDeserializerTest {
             assertNotNull(board);
 
             // d4 tiene caballo blanco
-            assertEquals(Piece.WhiteKnight, board.pieces().get(square('d', 4)));
+            assertEquals(PieceType.WhiteKnight, board.pieces().get(square('d', 4)));
             // e4 tiene peón blanco
-            assertEquals(Piece.WhitePawn, board.pieces().get(square('e', 4)));
+            assertEquals(PieceType.WhitePawn, board.pieces().get(square('e', 4)));
             // d6 tiene peón negro
-            assertEquals(Piece.BlackPawn, board.pieces().get(square('d', 6)));
+            assertEquals(PieceType.BlackPawn, board.pieces().get(square('d', 6)));
             // c5 está vacío
             assertNull(board.pieces().get(square('c', 5)));
             // g1 está vacío (el caballo se movió)
@@ -310,14 +310,14 @@ public class FenBoardDeserializerTest {
 
             // Fila 8: casillas pares tienen peones negros
             assertNull(board.pieces().get(square('a', 8)));
-            assertEquals(Piece.BlackPawn, board.pieces().get(square('b', 8)));
+            assertEquals(PieceType.BlackPawn, board.pieces().get(square('b', 8)));
             assertNull(board.pieces().get(square('c', 8)));
-            assertEquals(Piece.BlackPawn, board.pieces().get(square('d', 8)));
+            assertEquals(PieceType.BlackPawn, board.pieces().get(square('d', 8)));
 
             // Fila 1: casillas impares tienen peones blancos
-            assertEquals(Piece.WhitePawn, board.pieces().get(square('a', 1)));
+            assertEquals(PieceType.WhitePawn, board.pieces().get(square('a', 1)));
             assertNull(board.pieces().get(square('b', 1)));
-            assertEquals(Piece.WhitePawn, board.pieces().get(square('c', 1)));
+            assertEquals(PieceType.WhitePawn, board.pieces().get(square('c', 1)));
             assertNull(board.pieces().get(square('d', 1)));
         }
     }

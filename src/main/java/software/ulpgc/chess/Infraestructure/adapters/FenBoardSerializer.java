@@ -1,10 +1,9 @@
 package software.ulpgc.chess.Infraestructure.adapters;
 
-import software.ulpgc.chess.architecture.domain.model.Board;
-import software.ulpgc.chess.architecture.domain.model.File;
-import software.ulpgc.chess.architecture.domain.model.Piece;
-import software.ulpgc.chess.architecture.domain.model.Rank;
-import software.ulpgc.chess.architecture.ports.BoardSerializer;
+import software.ulpgc.chess.architecture.model.Board;
+import software.ulpgc.chess.architecture.model.board.File;
+import software.ulpgc.chess.architecture.model.board.PieceType;
+import software.ulpgc.chess.architecture.model.board.Rank;
 
 import java.util.Arrays;
 import java.util.stream.Collectors;
@@ -40,14 +39,14 @@ public class FenBoardSerializer implements BoardSerializer {
     }
 
     private int appendSquare(Board board, Rank rank, File file, StringBuilder row, int emptyCount) {
-        Piece piece = board.pieceAt(file, rank);
+        PieceType piece = board.pieceAt(file, rank);
         if (isEmpty(piece)) return emptyCount + 1;
         appendPendingEmpties(row, emptyCount);
         appendPiece(row, piece);
         return 0;
     }
 
-    private boolean isEmpty(Piece piece) {
+    private boolean isEmpty(PieceType piece) {
         return piece == null;
     }
 
@@ -55,7 +54,7 @@ public class FenBoardSerializer implements BoardSerializer {
         if (emptyCount > 0) row.append(emptyCount);
     }
 
-    private void appendPiece(StringBuilder row, Piece piece) {
+    private void appendPiece(StringBuilder row, PieceType piece) {
         row.append(piece.getSymbol());
     }
 }

@@ -1,4 +1,4 @@
-package software.ulpgc.chess.architecture.domain.model;
+package software.ulpgc.chess.architecture.model.board;
 
 import java.util.Arrays;
 
@@ -13,6 +13,8 @@ public enum File {
     public char getSymbol() {
         return symbol;
     }
+
+    public int getValue() {return symbol - 'a' + 1; }
 
     public static File from(char targetSymbol) {
         return Arrays.stream(File.values()).filter(file -> file.getSymbol() == targetSymbol).findFirst().orElse(null);

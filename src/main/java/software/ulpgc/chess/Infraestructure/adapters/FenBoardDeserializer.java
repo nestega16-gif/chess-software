@@ -1,9 +1,8 @@
 package software.ulpgc.chess.Infraestructure.adapters;
 
-import software.ulpgc.chess.architecture.domain.model.Board;
-import software.ulpgc.chess.architecture.domain.model.Piece;
-import software.ulpgc.chess.architecture.domain.model.Square;
-import software.ulpgc.chess.architecture.ports.BoardDeserializer;
+import software.ulpgc.chess.architecture.model.Board;
+import software.ulpgc.chess.architecture.model.board.PieceType;
+import software.ulpgc.chess.architecture.model.board.Square;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -18,13 +17,13 @@ public class FenBoardDeserializer implements BoardDeserializer {
     private static final int BOARD_SIZE_ZERO_BASED = 8;
 
     private Board deserialize(String[] boardPieces) {
-        Map<Square, Piece> piecesAtBoard = new HashMap<>();
+        Map<Square, PieceType> piecesAtBoard = new HashMap<>();
         IntStream.range(0, BOARD_SIZE_ZERO_BASED)
                 .forEach(i -> placeRank(piecesAtBoard, boardPieces[i], BOARD_SIZE_ZERO_BASED - i -1));
         return Board.from(piecesAtBoard);
     }
 
-    private void placeRank(Map<Square, Piece> piecesAtBoard, String rowPieces, int rankValue) {
+    private void placeRank(Map<Square, PieceType> piecesAtBoard, String rowPieces, int rankValue) {
         int fileValue = 0;
         for(char character: rowPieces.toCharArray()) {
             if(Character.isDigit(character)) fileValue += Character.getNumericValue(character);
@@ -32,8 +31,8 @@ public class FenBoardDeserializer implements BoardDeserializer {
         }
     }
 
-    private void placePiece(Map<Square, Piece> piecesAtBoard, char piece, int rankValue, int fileValue) {
-        piecesAtBoard.put(Square.of(rankValue,fileValue), Piece.from(piece));
+    private void placePiece(Map<Square, PieceType> piecesAtBoard, char piece, int rankValue, int fileValue) {
+        piecesAtBoard.put(Square.of(rankValue,fileValue), PieceType.from(piece));
     }
 
 
