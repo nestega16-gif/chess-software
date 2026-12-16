@@ -4,6 +4,6 @@ import java.util.List;
 
 public record Game(List<Move> moves, Position position) {
     public static Game initialGame(){
-        return new Game(null, Position.initialPosition());
+        return new Game(List.of(), Position.initialPosition());
     }
 }

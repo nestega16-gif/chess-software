@@ -5,6 +5,7 @@ import software.ulpgc.chess.architecture.model.board.Piece;
 import software.ulpgc.chess.architecture.model.board.Rank;
 import software.ulpgc.chess.architecture.model.board.Square;
 
+import java.util.HashMap;
 import java.util.Map;
 
 public record Board(Map<Square, Piece> pieces) {
@@ -62,8 +63,9 @@ public record Board(Map<Square, Piece> pieces) {
     }
 
     public Board move(Square from, Square to) {
-        pieces.put(to, pieces.remove(from));
-        return new Board(Map.copyOf(pieces));
+        Map<Square,Piece> newPieces = new HashMap<>(pieces);
+        newPieces.put(to, newPieces.remove(from));
+        return new Board(newPieces);
     }
 
     public Board move(String from, String to) {
@@ -73,13 +75,15 @@ public record Board(Map<Square, Piece> pieces) {
     public Board move(Move move) { return move(move.from(), move.to()); }
 
     public Board with(Square square, Piece piece) {
-        pieces.put(square, piece);
-        return new Board(Map.copyOf(pieces));
+        Map<Square,Piece> newPieces = new HashMap<>(pieces);
+        newPieces.put(square, piece);
+        return new Board(newPieces);
     }
 
     public Board without(Square square) {
-        pieces.remove(square);
-        return new Board(Map.copyOf(pieces));
+        Map<Square,Piece> newPieces = new HashMap<>(pieces);
+        newPieces.remove(square);
+        return new Board(Map.copyOf(newPieces));
     }
 
     public boolean isPathClear(Move move) { return isPathClear(move.from(), move.to()); }
@@ -90,14 +94,14 @@ public record Board(Map<Square, Piece> pieces) {
     }
 
     private Square towards(Square from, Square to) {
-        return Square.of(nextFile(from.file(),to.file()), nextRank(from.rank(),to.rank()));
+        return Square.of(nextRank(from.rank(),to.rank()), nextFile(from.file(),to.file()));
     }
 
     private int nextFile(File from, File to) {
-        return from.getValue() + Integer.signum(to.getValue() - from.getValue());
+        return from.getValue() + Integer.signum(to.getValue() - from.getValue()) -1;
     }
 
     private int nextRank(Rank from, Rank to) {
-        return from.getValue() + Integer.signum(to.getValue() - from.getValue());
+        return from.getValue() + Integer.signum(to.getValue() - from.getValue()) -1;
     }
 }

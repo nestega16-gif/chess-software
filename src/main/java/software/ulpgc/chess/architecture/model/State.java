@@ -13,7 +13,7 @@ public record State(Color activeColor, Optional<CastlingRights> castlingRights, 
                 Optional.of(CastlingRights.from("KQkq")),
                 Optional.empty(),
                 0,
-                0
+                1
         );
     }
 
