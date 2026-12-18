@@ -14,7 +14,7 @@ public record Board(Map<Square, Piece> pieces) {
     }
 
     private static Map<Square, Piece> initialMap() {
-        return Map.ofEntries(
+        return new HashMap<>(Map.ofEntries(
                 Map.entry(Square.from("a1"), Piece.from("R")),
                 Map.entry(Square.from("b1"), Piece.from("N")),
                 Map.entry(Square.from("c1"), Piece.from("B")),
@@ -47,7 +47,7 @@ public record Board(Map<Square, Piece> pieces) {
                 Map.entry(Square.from("f8"), Piece.from("b")),
                 Map.entry(Square.from("g8"), Piece.from("n")),
                 Map.entry(Square.from("h8"), Piece.from("r"))
-        );
+        ));
     }
 
     public Piece pieceAt(File file, Rank rank) {
@@ -103,5 +103,13 @@ public record Board(Map<Square, Piece> pieces) {
 
     private int nextRank(Rank from, Rank to) {
         return from.getValue() + Integer.signum(to.getValue() - from.getValue()) -1;
+    }
+
+    public Square kingSquare(Color color) {
+        return pieces.entrySet().stream()
+                                .filter(e -> e.getValue().isKing() && e.getValue().color() == color)
+                                .map(Map.Entry::getKey)
+                                .findFirst()
+                                .orElseThrow();
     }
 }

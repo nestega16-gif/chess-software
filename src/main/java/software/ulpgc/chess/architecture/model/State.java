@@ -17,6 +17,10 @@ public record State(Color activeColor, Optional<CastlingRights> castlingRights, 
         );
     }
 
+    public Color changeColor() {
+        return activeColor == Color.White ? Color.Black : Color.White;
+    }
+
     public boolean hasCastlingRights() { return castlingRights.isPresent(); }
 
     public boolean hasEnPassantRights() { return enPassantRights.isPresent(); }

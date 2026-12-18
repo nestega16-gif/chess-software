@@ -73,4 +73,23 @@ class StateTest {
             assertTrue(state.hasEnPassantRights());
         }
     }
+
+    @Nested
+    @DisplayName("changeColor")
+    class ChangeColor {
+
+        @Test
+        @DisplayName("tras las blancas mueven las negras")
+        void white_to_black() {
+            assertEquals(Color.Black, State.initialState().changeColor());
+        }
+
+        @Test
+        @DisplayName("tras las negras mueven las blancas")
+        void black_to_white() {
+            State state = new State(Color.Black, Optional.empty(), Optional.empty(), 0, 1);
+
+            assertEquals(Color.White, state.changeColor());
+        }
+    }
 }

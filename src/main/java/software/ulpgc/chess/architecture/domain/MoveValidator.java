@@ -1,5 +1,6 @@
 package software.ulpgc.chess.architecture.domain;
 
+import software.ulpgc.chess.architecture.domain.rules.*;
 import software.ulpgc.chess.architecture.model.Move;
 import software.ulpgc.chess.architecture.model.Position;
 
@@ -17,8 +18,13 @@ public class MoveValidator {
 
     private List<Rule> moveRules() {
         return List.of(
-
-        );
+                new DifferentSquaresRule(),
+                new ExistsPieceAtOriginRule(position),
+                new SameActiveColorRule(position),
+                new CapturingAnEnemyRule(position),
+                new NotInCheckRule(position),
+                new PieceMovementRule(position)
+                );
     }
 
 

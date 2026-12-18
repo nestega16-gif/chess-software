@@ -238,4 +238,25 @@ class BoardTest {
             assertTrue(board.isPathClear(new Move(Square.from("a1"), Square.from("a3"))));
         }
     }
+
+    @Nested
+    @DisplayName("kingSquare")
+    class KingSquare {
+
+        @Test
+        @DisplayName("devuelve la casilla del rey de cada color en el tablero inicial")
+        void initial_board() {
+            assertEquals(Square.from("e1"), initial.kingSquare(Color.White));
+            assertEquals(Square.from("e8"), initial.kingSquare(Color.Black));
+        }
+
+        @Test
+        @DisplayName("encuentra al rey fuera de su casilla inicial")
+        void moved_king() {
+            Board board = board("g1", "K", "c7", "k");
+
+            assertEquals(Square.from("g1"), board.kingSquare(Color.White));
+            assertEquals(Square.from("c7"), board.kingSquare(Color.Black));
+        }
+    }
 }

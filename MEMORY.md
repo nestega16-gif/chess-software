@@ -5,6 +5,8 @@
 - `Board.initialMap()` crea las piezas con `Piece.from("R")` (mayúscula = blanca, minúscula = negra, notación FEN).
 - `Board.towards(from, to)` devuelve la siguiente casilla hacia `to` (paso de -1/0/+1 en columna y fila, con `getValue()`).
 
+- Promoción: el `Input` de `MovePieceOperation` lleva `Optional<PromotionPiece>` (no va en `Move`). `PromotionPiece` (modelo) solo tiene Rook/Queen/Knight/Bishop: peón y rey no se pueden representar (parse, don't validate). La operación rechaza (`Optional.empty()`) un peón que llega a la última fila sin pieza; si llega una pieza en un movimiento que no es promoción, se ignora (decisión de Néstor: mejor que dar error).
+
 ## Pendiente / errores a evitar
 - Tests del modelo en `src/test/java/software/ulpgc/chess/architecture/model` (mismo paquete que el código, para acceder a `initialBoard()`/`initialState()`). No comprueban entradas nulas ni inválidas: el modelo no las gestiona.
 - Fallan 22 tests por errores del modelo:

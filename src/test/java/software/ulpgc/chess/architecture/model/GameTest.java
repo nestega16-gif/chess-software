@@ -1,7 +1,11 @@
 package software.ulpgc.chess.architecture.model;
 
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import software.ulpgc.chess.architecture.model.board.Square;
+
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -26,6 +30,47 @@ class GameTest {
     @Test
     @DisplayName("una partida nueva parte del estado inicial")
     void initial_game_has_initial_state() {
-        assertEquals(State.initialState(), game.position().gameStatus());
+        assertEquals(State.initialState(), game.position().state());
+    }
+
+    @Nested
+    @DisplayName("with")
+    class With {
+
+        private final Move move = new Move(Square.from("e2"), Square.from("e4"));
+        private final Position next = Position.initialPosition().after(move);
+
+        @Test
+        @DisplayName("añade el movimiento al historial")
+        void appends_move() {
+            Game result = game.with(move, next);
+
+            assertEquals(List.of(move), result.moves());
+        }
+
+        @Test
+        @DisplayName("sustituye la posición por la nueva")
+        void replaces_position() {
+            assertEquals(next, game.with(move, next).position());
+        }
+
+        @Test
+        @DisplayName("mantiene el orden de los movimientos anteriores")
+        void keeps_previous_moves_in_order() {
+            Move reply = new Move(Square.from("e7"), Square.from("e5"));
+
+            Game result = game.with(move, next).with(reply, next.after(reply));
+
+            assertEquals(List.of(move, reply), result.moves());
+        }
+
+        @Test
+        @DisplayName("no modifica la partida original")
+        void does_not_modify_original() {
+            game.with(move, next);
+
+            assertTrue(game.moves().isEmpty());
+            assertEquals(Position.initialPosition(), game.position());
+        }
     }
 }
