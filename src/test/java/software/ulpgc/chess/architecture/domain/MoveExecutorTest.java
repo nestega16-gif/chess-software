@@ -1,11 +1,11 @@
-package software.ulpgc.chess.architecture.operations;
+package software.ulpgc.chess.architecture.domain;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import software.ulpgc.chess.architecture.model.Color;
 import software.ulpgc.chess.architecture.model.Game;
-import software.ulpgc.chess.architecture.model.Move;
+import software.ulpgc.chess.architecture.model.PlayedMove;
 import software.ulpgc.chess.architecture.model.PromotionPiece;
 import software.ulpgc.chess.architecture.model.board.Piece;
 import software.ulpgc.chess.architecture.model.board.Square;
@@ -17,27 +17,22 @@ import static org.junit.jupiter.api.Assertions.*;
 import static software.ulpgc.chess.architecture.fixtures.Moves.move;
 import static software.ulpgc.chess.architecture.fixtures.PositionBuilder.position;
 
-@DisplayName("MovePieceOperation")
-class MovePieceOperationTest {
+@DisplayName("MoveExecutor")
+class MoveExecutorTest {
 
-    private record Input(Move nextMove, Game game, Optional<PromotionPiece> promotionPiece) implements MovePieceOperation.Input {
+    private Game play(Game game, String from, String to) {
+        return new MoveExecutor(game).execute(new PlayedMove(move(from, to), Optional.empty()));
     }
 
-    private final MovePieceOperation operation = new MovePieceOperation();
-
-    private Optional<Game> play(Game game, String from, String to) {
-        return operation.execute(new Input(move(from, to), game, Optional.empty()));
+    private Game play(Game game, String from, String to, PromotionPiece promotionPiece) {
+        return new MoveExecutor(game).execute(new PlayedMove(move(from, to), Optional.of(promotionPiece)));
     }
 
-    private Optional<Game> play(Game game, String from, String to, PromotionPiece promotionPiece) {
-        return operation.execute(new Input(move(from, to), game, Optional.of(promotionPiece)));
-    }
-
-    /** Juega una secuencia de movimientos válidos desde la posición inicial. */
+    /** Juega una secuencia de movimientos (que deben ser legales) desde la posición inicial. */
     private Game playAll(String... squares) {
         Game game = Game.initialGame();
         for (int i = 0; i < squares.length; i += 2)
-            game = play(game, squares[i], squares[i + 1]).orElseThrow();
+            game = play(game, squares[i], squares[i + 1]);
         return game;
     }
 
@@ -61,7 +56,7 @@ class MovePieceOperationTest {
         @Test
         @DisplayName("añade el movimiento al historial")
         void records_move() {
-            assertEquals(List.of(move("e2", "e4")), game.moves());
+            assertEquals(List.of(new PlayedMove(move("e2", "e4"), Optional.empty())), game.moves());
         }
 
         @Test
@@ -78,23 +73,6 @@ class MovePieceOperationTest {
             play(initial, "e2", "e4");
 
             assertEquals(Game.initialGame(), initial);
-        }
-    }
-
-    @Nested
-    @DisplayName("Movimiento inválido")
-    class InvalidMove {
-
-        @Test
-        @DisplayName("devuelve Optional.empty()")
-        void returns_empty() {
-            assertEquals(Optional.empty(), play(Game.initialGame(), "e2", "e5"));
-        }
-
-        @Test
-        @DisplayName("rechaza mover una pieza del rival")
-        void opponent_piece() {
-            assertEquals(Optional.empty(), play(Game.initialGame(), "e7", "e5"));
         }
     }
 
@@ -119,7 +97,7 @@ class MovePieceOperationTest {
             Game game = new Game(List.of(), position()
                     .with("e1", "K").with("a1", "R").with("e8", "k").castling("Q").build());
 
-            Game result = play(game, "e1", "c1").orElseThrow();
+            Game result = play(game, "e1", "c1");
 
             assertEquals(Piece.from("K"), pieceAt(result, "c1"));
             assertEquals(Piece.from("R"), pieceAt(result, "d1"));
@@ -135,14 +113,6 @@ class MovePieceOperationTest {
             assertNull(pieceAt(game, "d5"));
             assertNull(pieceAt(game, "e5"));
         }
-
-        @Test
-        @DisplayName("la captura al paso solo vale justo después del avance doble")
-        void en_passant_expires() {
-            Game game = playAll("e2", "e4", "a7", "a6", "e4", "e5", "d7", "d5", "h2", "h3", "h7", "h6");
-
-            assertEquals(Optional.empty(), play(game, "e5", "d6"));
-        }
     }
 
     @Nested
@@ -155,16 +125,24 @@ class MovePieceOperationTest {
         @Test
         @DisplayName("el peón blanco que llega a la octava fila se convierte en la pieza elegida")
         void white_promotion() {
-            Game result = play(whiteToPromote, "a7", "a8", PromotionPiece.Queen).orElseThrow();
+            Game result = play(whiteToPromote, "a7", "a8", PromotionPiece.Queen);
 
             assertEquals(Piece.from("Q"), pieceAt(result, "a8"));
             assertNull(pieceAt(result, "a7"));
         }
 
         @Test
+        @DisplayName("el historial guarda la pieza elegida")
+        void records_promotion_piece() {
+            Game result = play(whiteToPromote, "a7", "a8", PromotionPiece.Queen);
+
+            assertEquals(List.of(new PlayedMove(move("a7", "a8"), Optional.of(PromotionPiece.Queen))), result.moves());
+        }
+
+        @Test
         @DisplayName("se puede promocionar capturando y a una pieza menor")
         void capture_promotion() {
-            Game result = play(whiteToPromote, "a7", "b8", PromotionPiece.Knight).orElseThrow();
+            Game result = play(whiteToPromote, "a7", "b8", PromotionPiece.Knight);
 
             assertEquals(Piece.from("N"), pieceAt(result, "b8"));
         }
@@ -175,7 +153,7 @@ class MovePieceOperationTest {
             Game game = new Game(List.of(), position()
                     .with("h2", "p").with("e1", "K").with("e8", "k").blackToMove().build());
 
-            Game result = play(game, "h2", "h1", PromotionPiece.Rook).orElseThrow();
+            Game result = play(game, "h2", "h1", PromotionPiece.Rook);
 
             assertEquals(Piece.from("r"), pieceAt(result, "h1"));
         }
@@ -183,23 +161,18 @@ class MovePieceOperationTest {
         @Test
         @DisplayName("pasa el turno al rival")
         void switches_turn() {
-            Game result = play(whiteToPromote, "a7", "a8", PromotionPiece.Queen).orElseThrow();
+            Game result = play(whiteToPromote, "a7", "a8", PromotionPiece.Queen);
 
             assertEquals(Color.Black, result.position().state().activeColor());
         }
 
         @Test
-        @DisplayName("rechaza llegar a la última fila sin elegir pieza")
-        void requires_piece() {
-            assertEquals(Optional.empty(), play(whiteToPromote, "a7", "a8"));
-        }
-
-        @Test
         @DisplayName("ignora la pieza elegida si el movimiento no es una promoción")
         void ignores_piece_without_promotion() {
-            Game result = play(Game.initialGame(), "e2", "e4", PromotionPiece.Queen).orElseThrow();
+            Game result = play(Game.initialGame(), "e2", "e4", PromotionPiece.Queen);
 
             assertEquals(Piece.from("P"), pieceAt(result, "e4"));
+            assertEquals(List.of(new PlayedMove(move("e2", "e4"), Optional.empty())), result.moves());
         }
     }
 }

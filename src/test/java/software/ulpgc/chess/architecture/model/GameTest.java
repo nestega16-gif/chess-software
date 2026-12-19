@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import software.ulpgc.chess.architecture.model.board.Square;
 
 import java.util.List;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -33,12 +34,16 @@ class GameTest {
         assertEquals(State.initialState(), game.position().state());
     }
 
+    private static PlayedMove played(String from, String to) {
+        return new PlayedMove(new Move(Square.from(from), Square.from(to)), Optional.empty());
+    }
+
     @Nested
     @DisplayName("with")
     class With {
 
-        private final Move move = new Move(Square.from("e2"), Square.from("e4"));
-        private final Position next = Position.initialPosition().after(move);
+        private final PlayedMove move = played("e2", "e4");
+        private final Position next = Position.initialPosition().after(move.move());
 
         @Test
         @DisplayName("añade el movimiento al historial")
@@ -57,9 +62,9 @@ class GameTest {
         @Test
         @DisplayName("mantiene el orden de los movimientos anteriores")
         void keeps_previous_moves_in_order() {
-            Move reply = new Move(Square.from("e7"), Square.from("e5"));
+            PlayedMove reply = played("e7", "e5");
 
-            Game result = game.with(move, next).with(reply, next.after(reply));
+            Game result = game.with(move, next).with(reply, next.after(reply.move()));
 
             assertEquals(List.of(move, reply), result.moves());
         }

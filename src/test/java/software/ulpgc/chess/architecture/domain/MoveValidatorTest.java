@@ -7,6 +7,9 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import software.ulpgc.chess.architecture.model.Game;
 import software.ulpgc.chess.architecture.model.Position;
+import software.ulpgc.chess.architecture.model.PromotionPiece;
+
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static software.ulpgc.chess.architecture.fixtures.Moves.move;
@@ -16,7 +19,7 @@ import static software.ulpgc.chess.architecture.fixtures.PositionBuilder.positio
 class MoveValidatorTest {
 
     private static boolean isValid(Position position, String from, String to) {
-        return new MoveValidator(position).isValid(move(from, to));
+        return new MoveValidator(position, Optional.empty()).isValid(move(from, to));
     }
 
     @Nested
@@ -66,5 +69,38 @@ class MoveValidatorTest {
 
         assertTrue(isValid(castling, "e1", "g1"));
         assertTrue(isValid(enPassant, "e5", "d6"));
+    }
+
+    @Test
+    @DisplayName("rechaza mover una pieza del rival")
+    void opponent_piece() {
+        assertFalse(isValid(Game.initialGame().position(), "e7", "e5"));
+    }
+
+    @Test
+    @DisplayName("la captura al paso solo vale con el derecho de captura al paso")
+    void en_passant_requires_rights() {
+        Position withoutRights = position().with("e1", "K").with("e8", "k").with("e5", "P").with("d5", "p").build();
+
+        assertFalse(isValid(withoutRights, "e5", "d6"));
+    }
+
+    @Nested
+    @DisplayName("Promoción")
+    class Promotion {
+
+        private final Position whiteToPromote = position().with("a7", "P").with("e1", "K").with("h8", "k").build();
+
+        @Test
+        @DisplayName("rechaza llegar a la última fila sin elegir pieza")
+        void requires_piece() {
+            assertFalse(isValid(whiteToPromote, "a7", "a8"));
+        }
+
+        @Test
+        @DisplayName("acepta la promoción con pieza elegida")
+        void accepts_piece() {
+            assertTrue(new MoveValidator(whiteToPromote, Optional.of(PromotionPiece.Queen)).isValid(move("a7", "a8")));
+        }
     }
 }
