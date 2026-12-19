@@ -7,6 +7,7 @@ import software.ulpgc.chess.architecture.model.board.Square;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.stream.Stream;
 
 public record Board(Map<Square, Piece> pieces) {
     static Board initialBoard() {
@@ -111,5 +112,15 @@ public record Board(Map<Square, Piece> pieces) {
                                 .map(Map.Entry::getKey)
                                 .findFirst()
                                 .orElseThrow();
+    }
+
+    public Stream<Square> whitePieceSquares(){ return squareOfPiecesBy(Color.White); }
+
+    public Stream<Square> blackPieceSquares(){  return squareOfPiecesBy(Color.Black); }
+
+    private Stream<Square> squareOfPiecesBy(Color color){
+        return pieces().entrySet().stream()
+                .filter(entry -> entry.getValue().color() == color)
+                .map(Map.Entry::getKey);
     }
 }

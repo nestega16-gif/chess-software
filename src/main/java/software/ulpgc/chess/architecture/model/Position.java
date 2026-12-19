@@ -8,6 +8,7 @@ import software.ulpgc.chess.architecture.model.board.Square;
 import software.ulpgc.chess.architecture.model.state.EnPassantRights;
 
 import java.util.Optional;
+import java.util.stream.Stream;
 
 public record Position(Board board, State state) {
     static Position initialPosition() {
@@ -55,4 +56,8 @@ public record Position(Board board, State state) {
     public boolean isPathClear(Move move) {return board().isPathClear(move);}
 
     public boolean hasEnPassantRights() { return state.hasEnPassantRights(); }
+
+    public Stream<Square> whitePieceSquares() {return board().whitePieceSquares(); }
+
+    public Stream<Square> blackPieceSquares(){  return board().blackPieceSquares(); }
 }
