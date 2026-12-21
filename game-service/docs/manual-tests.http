@@ -1,0 +1,161 @@
+### Pruebas manuales de game-service (IntelliJ HTTP Client: pulsa ▶ junto a cada petición, en orden)
+### Antes: ejecuta Main (puerto 8080). Los repos están en memoria: al reiniciar se borra todo.
+
+### 1. Crear partida -> 201, sin cuerpo
+PUT http://localhost:8080/games/demo
+
+### 2. Crearla otra vez -> 409 "game already exists"
+PUT http://localhost:8080/games/demo
+
+### 3. Posición inicial -> 200 "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+GET http://localhost:8080/games/demo/position
+
+### 4. Blancas: f3 -> 200 "active"
+POST http://localhost:8080/games/demo/moves
+Content-Type: application/json
+
+{"move":"f2f3","color":"w"}
+
+### 5. Fuera de turno (vuelven a mover blancas) -> 422 "illegal move"
+POST http://localhost:8080/games/demo/moves
+Content-Type: application/json
+
+{"move":"e2e4","color":"w"}
+
+### 6. Jugada ilegal (peón tres casillas) -> 422 "illegal move"
+POST http://localhost:8080/games/demo/moves
+Content-Type: application/json
+
+{"move":"e7e4","color":"b"}
+
+### 7. Cuerpo mal formado (color "black") -> 400 "invalid color: black"
+POST http://localhost:8080/games/demo/moves
+Content-Type: application/json
+
+{"move":"e7e5","color":"black"}
+
+### 8. Negras: e5 -> 200 "active"
+POST http://localhost:8080/games/demo/moves
+Content-Type: application/json
+
+{"move":"e7e5","color":"b"}
+
+### 9. Posición tras 1.f3 e5 -> 200 "rnbqkbnr/pppp1ppp/8/4p3/8/5P2/PPPPP1PP/RNBQKBNR w KQkq e6 0 2"
+GET http://localhost:8080/games/demo/position
+
+### 10. Blancas: g4 -> 200 "active"
+POST http://localhost:8080/games/demo/moves
+Content-Type: application/json
+
+{"move":"g2g4","color":"w"}
+
+### 11. Negras: Qh4, mate del loco -> 200 "checkmate" (la partida se archiva)
+POST http://localhost:8080/games/demo/moves
+Content-Type: application/json
+
+{"move":"d8h4","color":"b"}
+
+### 12. Ya no tiene posición (está terminada) -> 404 "active game not found"
+GET http://localhost:8080/games/demo/position
+
+### 13. Pero sí su PGN -> 200 "1.f3 e5 2.g4 Qh4#"
+GET http://localhost:8080/games/demo
+
+### 14. Mover en una partida terminada -> 404 "game not found"
+POST http://localhost:8080/games/demo/moves
+Content-Type: application/json
+
+{"move":"e2e4","color":"w"}
+
+### 15. Finish es idempotente -> 200 "1.f3 e5 2.g4 Qh4#" (repítela: mismo resultado)
+POST http://localhost:8080/games/demo/finish
+
+### 16. No se puede recrear un id terminado -> 409 "game already exists"
+PUT http://localhost:8080/games/demo
+
+### 17. Otra partida que se cierra a mano -> 201, 200 "active", 200 "1.e4"
+PUT http://localhost:8080/games/otra
+
+###
+POST http://localhost:8080/games/otra/moves
+Content-Type: application/json
+
+{"move":"e2e4","color":"w"}
+
+###
+POST http://localhost:8080/games/otra/finish
+
+### 18. Promoción (partida nueva): 1.h4 g5 2.hxg5 h6 3.gxh6 Nf6 4.h7 Ng8 5.hxg8=Q
+PUT http://localhost:8080/games/promo
+
+###
+POST http://localhost:8080/games/promo/moves
+Content-Type: application/json
+
+{"move":"h2h4","color":"w"}
+
+###
+POST http://localhost:8080/games/promo/moves
+Content-Type: application/json
+
+{"move":"g7g5","color":"b"}
+
+###
+POST http://localhost:8080/games/promo/moves
+Content-Type: application/json
+
+{"move":"h4g5","color":"w"}
+
+###
+POST http://localhost:8080/games/promo/moves
+Content-Type: application/json
+
+{"move":"h7h6","color":"b"}
+
+###
+POST http://localhost:8080/games/promo/moves
+Content-Type: application/json
+
+{"move":"g5h6","color":"w"}
+
+###
+POST http://localhost:8080/games/promo/moves
+Content-Type: application/json
+
+{"move":"g8f6","color":"b"}
+
+###
+POST http://localhost:8080/games/promo/moves
+Content-Type: application/json
+
+{"move":"h6h7","color":"w"}
+
+###
+POST http://localhost:8080/games/promo/moves
+Content-Type: application/json
+
+{"move":"f6g8","color":"b"}
+
+### Promocionar sin pieza -> 422 "illegal move"
+POST http://localhost:8080/games/promo/moves
+Content-Type: application/json
+
+{"move":"h7g8","color":"w"}
+
+### Promocionar a dama -> 200 "active"
+POST http://localhost:8080/games/promo/moves
+Content-Type: application/json
+
+{"move":"h7g8q","color":"w"}
+
+### PGN -> 200 "1.h4 g5 2.hxg5 h6 3.gxh6 Nf6 4.h7 Ng8 5.hxg8=Q"
+GET http://localhost:8080/games/promo
+
+### 19. Todas las partidas, ordenadas por id -> 200
+### demo<TAB>1.f3 e5 2.g4 Qh4#
+### otra<TAB>1.e4
+### promo<TAB>1.h4 g5 2.hxg5 h6 3.gxh6 Nf6 4.h7 Ng8 5.hxg8=Q
+GET http://localhost:8080/games
+
+### 20. Partida inexistente -> 404 "game not found"
+GET http://localhost:8080/games/nope

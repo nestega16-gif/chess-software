@@ -1,0 +1,20 @@
+package software.ulpgc.chess.architecture.model.board;
+
+public record Square(File file, Rank rank) {
+
+    public static Square from(String square) {
+        return new Square(toFile(square.charAt(0)), toRank(square.charAt(1)));
+    }
+
+    public static Square of(int i, int j) {
+        return new Square(File.values()[j], Rank.values()[i]);
+    }
+
+    public String getNotation() {return String.format("%s%d", file.getSymbol(), rank.getValue()); }
+
+    private static File toFile(char symbol) {
+        return File.from(symbol);
+    }
+
+    private static Rank toRank(char value) { return Rank.from(Character.getNumericValue(value)); }
+}
