@@ -12,7 +12,7 @@
 - HTTP (Javalin 7.3.0, handlers en `Infrastructure/http`, `Main` único punto de composición): `PUT /games/{id}` crear, `POST /games/{id}/moves` mover (si devuelve GameFinished llama a FinishGame), `POST /games/{id}/finish` finalizar, `GET /games` (id→PGN de activas y terminadas), `GET /games/{id}` (PGN), `GET /games/{id}/position` (FEN, solo activas). Consultas: `ShowGameUseCase`, `ShowAllGamesUseCase` (input `Void`), `ShowPositionUseCase`. Handlers aún vacíos; repositorios en memoria hasta la kata 6.
 
 ## Pendiente / errores a evitar
-- Tests del modelo en `src/test/java/software/ulpgc/chess/architecture/model` (mismo paquete que el código, para acceder a `initialBoard()`/`initialState()`). No comprueban entradas nulas ni inválidas: el modelo no las gestiona.
+- Tests del modelo en `game-service/src/test/java/software` (mismo paquete que el código, para acceder a `initialBoard()`/`initialState()`). No comprueban entradas nulas ni inválidas: el modelo no las gestiona.
 - Fallan 22 tests por errores del modelo:
   - `Board.move/with/without` modifican el mapa recibido (el inicial es inmutable, así que lanzan `UnsupportedOperationException`). Deben trabajar sobre una copia.
   - `Board.towards` llama a `Square.of(file, rank)` con valores 1-based, pero `of` espera `(rankIndex, fileIndex)` 0-based, así que `isPathClear` se sale del tablero o entra en bucle.
@@ -20,7 +20,7 @@
 - `File.getValue()` empieza en 1: para indexar `File.values()` hay que restar 1.
 
 ## Paquete http (19-dic, pendiente de revisión de Néstor)
-- Contrato en `docs/api.md`. Respuestas en texto plano: partida en PGN, posición en FEN; `GET /games` = `id<TAB>pgn` por línea.
+- Contrato en `game-service/docs`. Respuestas en texto plano: partida en PGN, posición en FEN; `GET /games` = `id<TAB>pgn` por línea.
 - `POST /games/{id}/moves` recibe JSON `{"move":"e7e8q","color":"w"}`; `MoveDeserializer` (http) lo parsea con Gson (solo para la entrada) y lanza IllegalArgumentException → 400 en un único `config.routes.exception` de Main.
 - Responde `active|checkmate|stalemate`; ante GameFinished el handler llama a FinishGameUseCase. 404 no existe, 422 ilegal o fuera de turno.
 - `POST /finish` idempotente: FinishGame y, si no estaba activa, ShowGame.
@@ -29,3 +29,4 @@
 - (20-dic, decisión de Néstor) Los casos de uso NO serializan: FinishedGameRepository guarda `Game` (id → Game); FinishGame/ShowGame/ShowAllGames devuelven Game; los handlers serializan con `GameSerializer` (interfaz en `Infrastructure/adapters`). En la kata 6 el repo persistente tendrá que reconstruir el Game al leer.
 - (21-dic, Néstor) Un solo puerto `GameRepository` (find, findAsString, findAll, findAllAsString, add = putIfAbsent, update = sobrescribe, remove). Main crea dos instancias de `InMemoryGameRepository(GameSerializer)`: activas y terminadas. Los casos de uso siguen usando solo los métodos que devuelven Game.
 - (21-dic, Néstor) Las terminadas se guardan como texto PGN para ahorrar: `InMemoryFinishedGameRepository(GameSerializer, GameDeserializer)` serializa al guardar y deserializa con `PgnGameDeserializer` (rejuega la SAN) al leer. Regla: los casos de uso trabajan SIEMPRE con Game, nunca con String. Las activas usan `InMemoryGameRepository` (guarda Game).
+- (21-dic) Proyecto multimódulo Maven: pom padre `chess-core` (packaging pom, versiones en `dependencyManagement`) y módulo `game-service/` (código en `software.ulpgc.chess`, docs en `game-service/docs`). Próximo módulo: match-service. `out/` ya no está versionado (.gitignore corregido: `*.class`, `*.jar`, `out/`, `.idea/httpRequests/`).

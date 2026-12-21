@@ -1,16 +1,18 @@
 target/
+out/
+*.class
+*.jar
 !.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
 .kotlin
-.class
-.jar
 
 ### IntelliJ IDEA ###
 .idea/modules.xml
 .idea/jarRepositories.xml
 .idea/compiler.xml
 .idea/libraries/
+.idea/httpRequests/
 *.iws
 *.iml
 *.ipr
