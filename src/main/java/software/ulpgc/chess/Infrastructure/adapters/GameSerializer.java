@@ -1,4 +1,4 @@
-package software.ulpgc.chess.architecture.ports;
+package software.ulpgc.chess.Infrastructure.adapters;
 
 import software.ulpgc.chess.architecture.model.Game;
 

@@ -2,22 +2,26 @@ package software.ulpgc.chess.architecture.usecases;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import software.ulpgc.chess.Infrastructure.persistence.InMemoryActiveGameRepository;
+import software.ulpgc.chess.Infrastructure.adapters.PgnGameSerializer;
+import software.ulpgc.chess.Infrastructure.persistence.InMemoryGameRepository;
+import software.ulpgc.chess.architecture.domain.MoveExecutor;
 import software.ulpgc.chess.architecture.model.Color;
 import software.ulpgc.chess.architecture.model.Game;
 import software.ulpgc.chess.architecture.model.PlayedMove;
 
+import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static software.ulpgc.chess.architecture.fixtures.Moves.move;
+import static software.ulpgc.chess.architecture.fixtures.PositionBuilder.position;
 
 @DisplayName("MovePieceUseCase")
 class MovePieceUseCaseTest {
 
     private record Input(String gameId, PlayedMove playedMove, Color color) implements MovePieceUseCase.Input {}
 
-    private final InMemoryActiveGameRepository repository = new InMemoryActiveGameRepository();
+    private final InMemoryGameRepository repository = new InMemoryGameRepository(new PgnGameSerializer());
     private final MovePieceUseCase movePiece = new MovePieceUseCase(repository);
 
     private MovePieceResult play(String gameId, String from, String to, Color color) {
@@ -43,11 +47,11 @@ class MovePieceUseCaseTest {
     }
 
     @Test
-    @DisplayName("no es el turno de ese color y no guarda nada")
+    @DisplayName("es ilegal si quien mueve no tiene el turno, aunque la pieza sea del color que juega, y no guarda nada")
     void not_your_turn() {
         repository.add("match-1", Game.initialGame());
 
-        assertEquals(new MovePieceResult.NotYourTurn(), play("match-1", "e7", "e5", Color.Black));
+        assertEquals(new MovePieceResult.IllegalMove(), play("match-1", "e2", "e4", Color.Black));
         assertEquals(Optional.of(Game.initialGame()), repository.find("match-1"));
     }
 
@@ -58,5 +62,36 @@ class MovePieceUseCaseTest {
 
         assertEquals(new MovePieceResult.IllegalMove(), play("match-1", "e2", "e5", Color.White));
         assertEquals(Optional.of(Game.initialGame()), repository.find("match-1"));
+    }
+
+    @Test
+    @DisplayName("el jaque mate devuelve GameFinished y guarda la jugada final en activas")
+    void checkmate_finishes_game() {
+        repository.add("match-1", playAll("f2f3", "e7e5", "g2g4"));
+
+        MovePieceResult result = play("match-1", "d8", "h4", Color.Black);
+
+        assertInstanceOf(MovePieceResult.GameFinished.class, result);
+        assertEquals(MovePieceResult.Ending.CHECKMATE, ((MovePieceResult.GameFinished) result).ending());
+        assertEquals(Optional.of(((MovePieceResult.GameFinished) result).game()), repository.find("match-1"));
+    }
+
+    @Test
+    @DisplayName("el ahogado devuelve GameFinished y guarda la jugada final en activas")
+    void stalemate_finishes_game() {
+        repository.add("match-1", new Game(List.of(), position().with("h8", "k").with("g5", "Q").with("f7", "K").build()));
+
+        MovePieceResult result = play("match-1", "g5", "g6", Color.White);
+
+        assertInstanceOf(MovePieceResult.GameFinished.class, result);
+        assertEquals(MovePieceResult.Ending.STALEMATE, ((MovePieceResult.GameFinished) result).ending());
+        assertEquals(Optional.of(((MovePieceResult.GameFinished) result).game()), repository.find("match-1"));
+    }
+
+    private static Game playAll(String... moves) {
+        Game game = Game.initialGame();
+        for (String m : moves)
+            game = new MoveExecutor(game).execute(new PlayedMove(move(m.substring(0, 2), m.substring(2, 4)), Optional.empty()));
+        return game;
     }
 }
