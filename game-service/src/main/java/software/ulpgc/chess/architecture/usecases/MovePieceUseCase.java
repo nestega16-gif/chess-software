@@ -3,6 +3,7 @@ package software.ulpgc.chess.architecture.usecases;
 import software.ulpgc.chess.architecture.domain.CheckmateDetector;
 import software.ulpgc.chess.architecture.domain.MoveExecutor;
 import software.ulpgc.chess.architecture.domain.MoveValidator;
+import software.ulpgc.chess.architecture.domain.SpecialEndingDetector;
 import software.ulpgc.chess.architecture.model.Color;
 import software.ulpgc.chess.architecture.model.Game;
 import software.ulpgc.chess.architecture.model.PlayedMove;
@@ -47,6 +48,9 @@ public class MovePieceUseCase implements UseCase<MovePieceUseCase.Input, MovePie
     private MovePieceResult resultOf(Game game) {
         if (new CheckmateDetector(game.position()).isCheckmate()) return new MovePieceResult.GameFinished(game, Ending.CHECKMATE);
         if (new CheckmateDetector(game.position()).isStalemate()) return new MovePieceResult.GameFinished(game, Ending.STALEMATE);
+        if (new SpecialEndingDetector(game).isInsufficientMaterial()) return new MovePieceResult.GameFinished(game, Ending.INSUFFICIENT_MATERIAL);
+        if (new SpecialEndingDetector(game).isThreefoldRepetition()) return new MovePieceResult.GameFinished(game, Ending.THREEFOLD_REPETITION);
+        if (new SpecialEndingDetector(game).isFiftyMoveRule()) return new MovePieceResult.GameFinished(game, Ending.FIFTY_MOVE_RULE);
         return new MovePieceResult.Played(game);
     }
 }

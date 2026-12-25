@@ -159,3 +159,57 @@ GET http://localhost:8080/games
 
 ### 20. Partida inexistente -> 404 "game not found"
 GET http://localhost:8080/games/nope
+
+### 21. Triple repetición: los caballos van y vuelven dos veces -> 200 "active" en todas menos en la última
+PUT http://localhost:8080/games/repe
+
+###
+POST http://localhost:8080/games/repe/moves
+Content-Type: application/json
+
+{"move":"g1f3","color":"w"}
+
+###
+POST http://localhost:8080/games/repe/moves
+Content-Type: application/json
+
+{"move":"g8f6","color":"b"}
+
+###
+POST http://localhost:8080/games/repe/moves
+Content-Type: application/json
+
+{"move":"f3g1","color":"w"}
+
+###
+POST http://localhost:8080/games/repe/moves
+Content-Type: application/json
+
+{"move":"f6g8","color":"b"}
+
+###
+POST http://localhost:8080/games/repe/moves
+Content-Type: application/json
+
+{"move":"g1f3","color":"w"}
+
+###
+POST http://localhost:8080/games/repe/moves
+Content-Type: application/json
+
+{"move":"g8f6","color":"b"}
+
+###
+POST http://localhost:8080/games/repe/moves
+Content-Type: application/json
+
+{"move":"f3g1","color":"w"}
+
+### Tercera vez en la posición inicial -> 200 "threefold_repetition" (la partida se archiva)
+POST http://localhost:8080/games/repe/moves
+Content-Type: application/json
+
+{"move":"f6g8","color":"b"}
+
+### PGN -> 200 "1.Nf3 Nf6 2.Ng1 Ng8 3.Nf3 Nf6 4.Ng1 Ng8"
+GET http://localhost:8080/games/repe

@@ -26,8 +26,8 @@ public class MoveValidator {
                 new ExistsPieceAtOriginRule(position),
                 new SameActiveColorRule(position),
                 new CapturingAnEnemyRule(position),
-                new NotInCheckRule(position),
                 new PieceMovementRule(position),
+                new NotInCheckRule(position),
                 new ExistsPromotionPieceWhilePromotingRule(position, promotionPiece)
                 );
     }

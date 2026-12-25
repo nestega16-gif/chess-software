@@ -88,6 +88,44 @@ class MovePieceUseCaseTest {
         assertEquals(Optional.of(((MovePieceResult.GameFinished) result).game()), repository.find("match-1"));
     }
 
+    @Test
+    @DisplayName("la triple repetición devuelve GameFinished")
+    void threefold_repetition_finishes_game() {
+        repository.add("match-1", playAll("g1f3", "g8f6", "f3g1", "f6g8", "g1f3", "g8f6", "f3g1"));
+
+        assertEnding(MovePieceResult.Ending.THREEFOLD_REPETITION, play("match-1", "f6", "g8", Color.Black));
+    }
+
+    @Test
+    @DisplayName("la jugada 50 sin capturas ni peones devuelve GameFinished")
+    void fifty_move_rule_finishes_game() {
+        repository.add("match-1", new Game(List.of(), position().with("e1", "K").with("e8", "k").with("a1", "R").clocks(99, 80).build()));
+
+        assertEnding(MovePieceResult.Ending.FIFTY_MOVE_RULE, play("match-1", "a1", "b1", Color.White));
+    }
+
+    @Test
+    @DisplayName("capturar la última pieza deja material insuficiente y devuelve GameFinished")
+    void insufficient_material_finishes_game() {
+        repository.add("match-1", new Game(List.of(), position().with("e1", "K").with("e8", "k").with("e2", "r").build()));
+
+        assertEnding(MovePieceResult.Ending.INSUFFICIENT_MATERIAL, play("match-1", "e1", "e2", Color.White));
+    }
+
+    @Test
+    @DisplayName("el mate prevalece sobre la regla de los 50 movimientos")
+    void checkmate_prevails_over_fifty_move_rule() {
+        repository.add("match-1", new Game(List.of(), position()
+                .with("g8", "k").with("f7", "p").with("g7", "p").with("h7", "p").with("a1", "R").with("e1", "K").clocks(99, 80).build()));
+
+        assertEnding(MovePieceResult.Ending.CHECKMATE, play("match-1", "a1", "a8", Color.White));
+    }
+
+    private void assertEnding(MovePieceResult.Ending expected, MovePieceResult result) {
+        assertInstanceOf(MovePieceResult.GameFinished.class, result);
+        assertEquals(expected, ((MovePieceResult.GameFinished) result).ending());
+    }
+
     private static Game playAll(String... moves) {
         Game game = Game.initialGame();
         for (String m : moves)

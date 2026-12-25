@@ -11,5 +11,5 @@ public sealed interface MovePieceResult {
 
     record IllegalMove() implements MovePieceResult {}
 
-    enum Ending { CHECKMATE, STALEMATE }
+    enum Ending { CHECKMATE, STALEMATE, THREEFOLD_REPETITION, FIFTY_MOVE_RULE, INSUFFICIENT_MATERIAL }
 }

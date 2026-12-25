@@ -27,6 +27,7 @@ Directrices para agentes en el desarrollo del proyecto de salas de ajedrez. El c
 - ✅ Siempre: Valida las reglas de los movimientos en el dominio y encapsula los errores.
 - ✅ Siempre: actualizar `MEMORY.md` al terminar cada tarea.
 - ⚠️ Pregunta antes: Modificar los contratos de red entre frontend y backend.
+- Nunca hacer commit.
 - 🚫 Nunca: Subir credenciales, claves, dependencias compiladas (target, build, .jar) o rutas absolutas locales al repositorio.
 
 ## Verificación

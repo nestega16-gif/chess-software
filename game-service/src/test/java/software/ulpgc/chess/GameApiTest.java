@@ -82,6 +82,22 @@ class GameApiTest {
     }
 
     @Test
+    @DisplayName("la triple repetición archiva la partida")
+    void threefold_repetition_archives_game() throws Exception {
+        put("/games/g1");
+        move("g1", "g1f3", "w");
+        move("g1", "g8f6", "b");
+        move("g1", "f3g1", "w");
+        move("g1", "f6g8", "b");
+        move("g1", "g1f3", "w");
+        move("g1", "g8f6", "b");
+        assertResponse(200, "active", move("g1", "f3g1", "w"));
+        assertResponse(200, "threefold_repetition", move("g1", "f6g8", "b"));
+        assertEquals(404, get("/games/g1/position").statusCode());
+        assertResponse(200, "1.Nf3 Nf6 2.Ng1 Ng8 3.Nf3 Nf6 4.Ng1 Ng8", get("/games/g1"));
+    }
+
+    @Test
     @DisplayName("GET /games lista activas y terminadas, una por línea")
     void all_games() throws Exception {
         put("/games/a");

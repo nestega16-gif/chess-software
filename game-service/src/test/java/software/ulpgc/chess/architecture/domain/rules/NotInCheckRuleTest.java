@@ -129,6 +129,23 @@ class NotInCheckRuleTest {
         }
     }
 
+    @Nested
+    @DisplayName("Captura al paso")
+    class EnPassant {
+
+        @Test
+        @DisplayName("no es válida si al retirar el peón capturado el rey queda en jaque")
+        void captured_pawn_was_shielding_the_king() {
+            assertFalse(isValid(position().with("a5", "K").with("d5", "P").with("e5", "p").with("h5", "r").with("h8", "k").enPassant("e6").build(), "d5", "e6"));
+        }
+
+        @Test
+        @DisplayName("es válida si captura al peón que da jaque")
+        void captured_pawn_was_giving_check() {
+            assertTrue(isValid(position().with("d4", "K").with("d5", "P").with("e5", "p").with("h8", "k").enPassant("e6").build(), "d5", "e6"));
+        }
+    }
+
     @Test
     @DisplayName("en la posición inicial, e2-e4 no deja al rey en jaque")
     void initial_position() {
