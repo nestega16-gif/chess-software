@@ -43,12 +43,12 @@ public class JoinRoomUseCase implements UseCase<JoinRoomUseCase.Input, JoinRoomU
 
     private String startMatch(Room room, Player guest) {
         CreateMatchUseCase createMatch = new CreateMatchUseCase(matchRepository, gameGateway);
-        String matchId = createMatch.execute(new MatchInput(room.host(), guest, room.matchDuration()));
+        String matchId = createMatch.execute(new MatchInput(room.id(), room.host(), guest, room.matchDuration()));
         roomRepository.remove(room.id());
         return matchId;
     }
 
-    private record MatchInput(Player host, Player guest, Duration matchDuration) implements CreateMatchUseCase.Input {}
+    private record MatchInput(String id, Player host, Player guest, Duration matchDuration) implements CreateMatchUseCase.Input {}
 
     public static class CreateMatchUseCase implements UseCase<CreateMatchUseCase.Input, String>{
         private final MatchRepository repository;
@@ -60,6 +60,7 @@ public class JoinRoomUseCase implements UseCase<JoinRoomUseCase.Input, JoinRoomU
         }
 
         public interface Input {
+            String id();
             Player host();
             Player guest();
             Duration matchDuration();
@@ -67,10 +68,9 @@ public class JoinRoomUseCase implements UseCase<JoinRoomUseCase.Input, JoinRoomU
 
         @Override
         public String execute(Input input) {
-            String id = repository.giveUniqueId();
-            gameGateway.create(id);
-            repository.add(Match.initial(id, Instant.now(), input.host(), input.guest(), input.matchDuration()));
-            return id;
+            gameGateway.create(input.id());
+            repository.add(Match.initial(input.id(), Instant.now(), input.host(), input.guest(), input.matchDuration()));
+            return input.id();
         }
     }
 }

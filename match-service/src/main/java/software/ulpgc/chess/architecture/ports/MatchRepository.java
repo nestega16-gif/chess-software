@@ -5,7 +5,6 @@ import software.ulpgc.chess.architecture.model.Match;
 import java.util.Optional;
 
 public interface MatchRepository {
-    String giveUniqueId();
     void add(Match match);
     void update(Match match);
     Optional<Match> find(String id);

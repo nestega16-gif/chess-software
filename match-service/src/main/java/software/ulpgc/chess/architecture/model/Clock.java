@@ -21,6 +21,10 @@ public record Clock(Duration white, Duration black, Color activeColor, Instant s
         return new Clock(white, black.minus(elapsedTime(now)), Color.White, now);
     }
 
+    public boolean isOutOfTime(Instant now) { return remainingTime().compareTo(elapsedTime(now)) <= 0; }
+
+    private Duration remainingTime() { return isWhiteTurn() ? white : black; }
+
     public Duration elapsedTime(Instant now) { return Duration.between(startOfTurn, now); }
 
     public boolean isWhiteTurn() { return activeColor == Color.White; }

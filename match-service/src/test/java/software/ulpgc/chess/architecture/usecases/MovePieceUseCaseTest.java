@@ -182,6 +182,17 @@ class MovePieceUseCaseTest {
         }
 
         @Test
+        @DisplayName("si a quien mueve se le ha acabado el tiempo, y ni siquiera se consulta a game-service")
+        void out_of_time() {
+            Match expired = Match.initial("match-1", Instant.now().minusSeconds(301), ana, luis, Duration.ofMinutes(5));
+            matches.update(expired);
+
+            assertEquals(new Output.OutOfTime(), movePiece.execute(new Input("match-1", ana, "e2e4")));
+            assertEquals(expired, saved());
+            assertEquals(List.of(), games.sentMoves());
+        }
+
+        @Test
         @DisplayName("si la partida no existe")
         void match_not_found() {
             assertEquals(new Output.MatchNotFound(), movePiece.execute(new Input("missing", ana, "e2e4")));

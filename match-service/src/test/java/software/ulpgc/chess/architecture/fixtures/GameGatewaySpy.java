@@ -6,10 +6,6 @@ import software.ulpgc.chess.architecture.ports.GameGateway;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Doble de GameGateway para los tests: no llama a game-service.
- * Apunta qué partidas se crean o terminan y qué jugadas recibe, y responde a las jugadas lo que se le indique (por defecto, Played).
- */
 public class GameGatewaySpy implements GameGateway {
     public record SentMove(String matchId, String move, Color color) {}
 

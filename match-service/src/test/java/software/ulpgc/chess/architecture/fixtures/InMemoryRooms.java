@@ -9,7 +9,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-/** Doble de RoomRepository para los tests: guarda las salas en memoria y da ids previsibles (room-1, room-2...). */
 public class InMemoryRooms implements RoomRepository {
     private final Map<String, Room> rooms = new LinkedHashMap<>();
     private int lastId = 0;

@@ -32,6 +32,8 @@ public class MovePieceUseCase implements UseCase<MovePieceUseCase.Input, MovePie
 
         record AlreadyFinished() implements Output {}
 
+        record OutOfTime() implements Output {}
+
         record IllegalMove() implements Output {}
     }
 
@@ -47,6 +49,7 @@ public class MovePieceUseCase implements UseCase<MovePieceUseCase.Input, MovePie
     private Output play(Match match, Input input, Instant now) {
         if (!match.isPlayedBy(input.player())) return new Output.NotAPlayer();
         if (match.hasEnded()) return new Output.AlreadyFinished();
+        if (match.clock().isOutOfTime(now)) return new Output.OutOfTime();
         return play(match, input.move(), match.colorOf(input.player()), now);
     }
 

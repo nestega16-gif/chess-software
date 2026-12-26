@@ -1,0 +1,141 @@
+### Pruebas manuales de match-service (IntelliJ HTTP Client: pulsa ▶ junto a cada petición, en orden)
+### Antes: ejecuta el Main de game-service (puerto 8080) y el de match-service (puerto 8081).
+### La petición que crea la sala guarda su id en {{id}} para las siguientes. Todo está en memoria: al reiniciar se borra.
+
+### 1. Ana crea una sala pública -> 201 con el id
+POST http://localhost:8081/rooms
+Content-Type: application/json
+
+{"player":"ana","minutes":5,"visibility":"public"}
+
+> {% client.global.set("id", response.body.trim()); %}
+
+### 2. Salas abiertas -> 200, sale la de ana
+GET http://localhost:8081/rooms
+
+### 3. Aún no hay rival -> 404 "match not found"
+GET http://localhost:8081/matches/{{id}}
+
+### 4. Ana no puede unirse a su propia sala -> 409
+POST http://localhost:8081/rooms/{{id}}/join
+Content-Type: application/json
+
+{"player":"ana"}
+
+### 5. Luis se une -> 200 con el id de la partida (el mismo)
+POST http://localhost:8081/rooms/{{id}}/join
+Content-Type: application/json
+
+{"player":"luis"}
+
+### 6. La partida -> 200, blancas ana, negras luis, 5 minutos cada uno
+GET http://localhost:8081/matches/{{id}}
+
+### 7. La posición se pide a game-service -> 200 con el FEN inicial
+GET http://localhost:8080/games/{{id}}/position
+
+### 8. Luis mueve fuera de turno -> 422 "illegal move"
+POST http://localhost:8081/matches/{{id}}/moves
+Content-Type: application/json
+
+{"player":"luis","move":"e7e5"}
+
+### 9. Eva no juega en esta partida -> 403
+POST http://localhost:8081/matches/{{id}}/moves
+Content-Type: application/json
+
+{"player":"eva","move":"f2f3"}
+
+### 10. Falta la jugada -> 400 "missing move"
+POST http://localhost:8081/matches/{{id}}/moves
+Content-Type: application/json
+
+{"player":"ana"}
+
+### 11. Mate del loco: f3 -> 200 con la partida, turno "b"
+POST http://localhost:8081/matches/{{id}}/moves
+Content-Type: application/json
+
+{"player":"ana","move":"f2f3"}
+
+### 12. Mate del loco: e5 -> 200
+POST http://localhost:8081/matches/{{id}}/moves
+Content-Type: application/json
+
+{"player":"luis","move":"e7e5"}
+
+### 13. Ana ofrece tablas -> 204
+POST http://localhost:8081/matches/{{id}}/agreement/offer
+Content-Type: application/json
+
+{"player":"ana"}
+
+### 14. Luis las rechaza -> 204
+POST http://localhost:8081/matches/{{id}}/agreement/decline
+Content-Type: application/json
+
+{"player":"luis"}
+
+### 15. Aceptar sin oferta -> 409
+POST http://localhost:8081/matches/{{id}}/agreement/accept
+Content-Type: application/json
+
+{"player":"luis"}
+
+### 16. Reclamar el tiempo sin que se haya agotado -> 409
+POST http://localhost:8081/matches/{{id}}/timeout
+
+### 17. Mate del loco: g4 -> 200
+POST http://localhost:8081/matches/{{id}}/moves
+Content-Type: application/json
+
+{"player":"ana","move":"g2g4"}
+
+### 18. Mate del loco: Dh4# -> 200, outcome checkmate y gana "b"
+POST http://localhost:8081/matches/{{id}}/moves
+Content-Type: application/json
+
+{"player":"luis","move":"d8h4"}
+
+### 19. Rendirse en una partida terminada -> 409 "match already finished"
+POST http://localhost:8081/matches/{{id}}/resign
+Content-Type: application/json
+
+{"player":"ana"}
+
+### 20. Las jugadas quedan en game-service -> 200 "1.f3 e5 2.g4 Qh4#"
+GET http://localhost:8080/games/{{id}}
+
+### 21. Sala privada -> 201, y no sale en GET /rooms
+POST http://localhost:8081/rooms
+Content-Type: application/json
+
+{"player":"ana","minutes":1,"visibility":"private"}
+
+> {% client.global.set("id", response.body.trim()); %}
+
+### 22. Ana cierra la sala -> 204
+POST http://localhost:8081/rooms/{{id}}/leave
+Content-Type: application/json
+
+{"player":"ana"}
+
+### 23. Otra partida de 1 minuto para probar el tiempo -> 201
+POST http://localhost:8081/rooms
+Content-Type: application/json
+
+{"player":"ana","minutes":1,"visibility":"public"}
+
+> {% client.global.set("id", response.body.trim()); %}
+
+### 24. Luis se une -> 200
+POST http://localhost:8081/rooms/{{id}}/join
+Content-Type: application/json
+
+{"player":"luis"}
+
+### 25. Espera un minuto y reclama el tiempo -> 204
+POST http://localhost:8081/matches/{{id}}/timeout
+
+### 26. Resultado -> 200, outcome timeout y gana "b"
+GET http://localhost:8081/matches/{{id}}

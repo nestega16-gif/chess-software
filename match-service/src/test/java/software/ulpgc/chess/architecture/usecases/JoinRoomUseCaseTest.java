@@ -56,13 +56,13 @@ class JoinRoomUseCaseTest {
         }
 
         @Test
-        @DisplayName("devuelve el id de la partida, que es el mismo que se crea en game-service")
-        void creates_game_with_match_id() {
+        @DisplayName("la partida lleva el id de la sala, también en game-service, para que el anfitrión pueda encontrarla")
+        void match_keeps_room_id() {
             Output output = joinRoom.execute(new Input("room-1", luis));
 
-            String matchId = matches.all().getFirst().id();
-            assertEquals(new Output.Joined(matchId), output);
-            assertEquals(List.of(matchId), games.createdGames());
+            assertEquals(new Output.Joined("room-1"), output);
+            assertTrue(matches.find("room-1").isPresent());
+            assertEquals(List.of("room-1"), games.createdGames());
         }
 
         @Test
@@ -95,7 +95,6 @@ class JoinRoomUseCaseTest {
             assertEquals(1, matches.all().size());
         }
 
-        /** Tarda en responder, para que los demás lleguen mientras la sala sigue abierta. */
         private GameGateway slowGateway() {
             return new GameGatewaySpy() {
                 @Override
