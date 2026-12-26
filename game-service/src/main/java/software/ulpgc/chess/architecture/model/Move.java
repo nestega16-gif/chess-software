@@ -21,7 +21,7 @@ public record Move(Square from, Square to) {
     }
 
     public boolean isLShape(){
-        return fileDistance() * rankDistance() == 2; // 2x1 o 1x2
+        return fileDistance() * rankDistance() == 2;
     }
 
     public boolean isDoubleStep() {

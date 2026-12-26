@@ -13,10 +13,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 
-/**
- * Construye posiciones para los tests (patrón Test Data Builder).
- * Por defecto: tablero vacío, mueven blancas, sin enroque ni captura al paso, relojes 0 y 1.
- */
 public final class PositionBuilder {
     private final Map<Square, Piece> pieces = new HashMap<>();
     private Color activeColor = Color.White;
@@ -32,7 +28,6 @@ public final class PositionBuilder {
         return new PositionBuilder();
     }
 
-    /** Coloca una pieza con su símbolo FEN: mayúscula = blanca, minúscula = negra. */
     public PositionBuilder with(String square, String fenSymbol) {
         pieces.put(Square.from(square), Piece.from(fenSymbol));
         return this;

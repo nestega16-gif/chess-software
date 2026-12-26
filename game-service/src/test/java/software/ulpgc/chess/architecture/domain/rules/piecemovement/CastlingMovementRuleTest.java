@@ -19,7 +19,6 @@ class CastlingMovementRuleTest {
         return new CastlingMovementRule(position).isValid(move(from, to));
     }
 
-    /** Reyes y torres en sus casillas iniciales, con todos los derechos. */
     private static PositionBuilder readyToCastle() {
         return position()
                 .with("e1", "K").with("a1", "R").with("h1", "R")

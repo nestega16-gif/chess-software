@@ -27,11 +27,6 @@ class BoardTest {
         initial = Board.initialBoard();
     }
 
-    /**
-     * Tablero con las piezas indicadas como pares "casilla", "símbolo FEN".
-     * Usa un mapa inmutable, como el tablero inicial: Board no debe depender
-     * de que el mapa que recibe se pueda modificar.
-     */
     private static Board board(String... squaresAndSymbols) {
         Map<Square, Piece> pieces = new HashMap<>();
         for (int i = 0; i < squaresAndSymbols.length; i += 2)

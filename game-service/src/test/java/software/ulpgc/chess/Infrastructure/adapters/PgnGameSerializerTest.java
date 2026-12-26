@@ -17,7 +17,6 @@ class PgnGameSerializerTest {
 
     private final PgnGameSerializer serializer = new PgnGameSerializer();
 
-    /** Juega jugadas en coordenadas ("e2e4", "e7e8q") desde la posición inicial. */
     private static Game play(String... moves) {
         Game game = Game.initialGame();
         for (String m : moves)

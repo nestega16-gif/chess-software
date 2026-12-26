@@ -18,10 +18,6 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
-/**
- * Reconstruye una partida a partir del texto que genera PgnGameSerializer ("1.e4 e5 2.Nf3 ..."):
- * rejuega cada jugada SAN desde la posición inicial buscando la única jugada legal que encaja.
- */
 public class PgnGameDeserializer implements GameDeserializer {
     private static final Pattern MOVE_NUMBER = Pattern.compile("^\\d+\\.");
     private static final Pattern SAN = Pattern.compile(

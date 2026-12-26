@@ -28,7 +28,6 @@ class MoveExecutorTest {
         return new MoveExecutor(game).execute(new PlayedMove(move(from, to), Optional.of(promotionPiece)));
     }
 
-    /** Juega una secuencia de movimientos (que deben ser legales) desde la posición inicial. */
     private Game playAll(String... squares) {
         Game game = Game.initialGame();
         for (int i = 0; i < squares.length; i += 2)

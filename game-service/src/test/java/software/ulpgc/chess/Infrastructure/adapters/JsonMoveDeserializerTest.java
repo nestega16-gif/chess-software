@@ -4,7 +4,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
-import software.ulpgc.chess.Infrastructure.adapters.MoveDeserializer;
+import software.ulpgc.chess.Infrastructure.adapters.JsonMoveDeserializer;
 import software.ulpgc.chess.architecture.model.Color;
 import software.ulpgc.chess.architecture.model.PlayedMove;
 import software.ulpgc.chess.architecture.model.PromotionPiece;
@@ -16,10 +16,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static software.ulpgc.chess.architecture.fixtures.Moves.move;
 
-@DisplayName("MoveDeserializer")
-class MoveDeserializerTest {
+@DisplayName("JsonMoveDeserializer")
+class JsonMoveDeserializerTest {
 
-    private final MoveDeserializer deserializer = new MoveDeserializer();
+    private final JsonMoveDeserializer deserializer = new JsonMoveDeserializer();
 
     @Test
     @DisplayName("lee jugada, color e id de partida")

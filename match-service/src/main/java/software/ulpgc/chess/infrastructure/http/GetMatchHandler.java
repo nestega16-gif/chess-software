@@ -20,7 +20,7 @@ public class GetMatchHandler implements Handler {
         showMatch.execute(context.pathParam("id"))
                 .map(serializer::serialize)
                 .ifPresentOrElse(
-                        json -> context.contentType(ContentType.APPLICATION_JSON).result(json),
+                        serializedMatch -> context.contentType(ContentType.APPLICATION_JSON).result(serializedMatch),
                         () -> context.status(404).result("match not found"));
     }
 }

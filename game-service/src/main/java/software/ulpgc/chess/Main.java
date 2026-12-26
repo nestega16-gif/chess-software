@@ -5,7 +5,7 @@ import io.javalin.config.JavalinConfig;
 import software.ulpgc.chess.Infrastructure.adapters.FenPositionSerializer;
 import software.ulpgc.chess.Infrastructure.adapters.PgnGameDeserializer;
 import software.ulpgc.chess.Infrastructure.adapters.PgnGameSerializer;
-import software.ulpgc.chess.Infrastructure.adapters.MoveDeserializer;
+import software.ulpgc.chess.Infrastructure.adapters.JsonMoveDeserializer;
 import software.ulpgc.chess.Infrastructure.http.GetAllGamesHandler;
 import software.ulpgc.chess.Infrastructure.http.GetGameHandler;
 import software.ulpgc.chess.Infrastructure.http.GetPositionHandler;
@@ -43,7 +43,7 @@ public class Main {
         FinishGameUseCase finishGame = new FinishGameUseCase(activeGames, finishedGames);
         ShowGameUseCase showGame = new ShowGameUseCase(activeGames, finishedGames);
         config.routes.put("/games/{id}", new PutGameHandler(new CreateInitialGameUseCase(activeGames, finishedGames)));
-        config.routes.post("/games/{id}/moves", new PostMoveHandler(new MovePieceUseCase(activeGames), finishGame, new MoveDeserializer()));
+        config.routes.post("/games/{id}/moves", new PostMoveHandler(new MovePieceUseCase(activeGames), finishGame, new JsonMoveDeserializer()));
         config.routes.post("/games/{id}/finish", new PostFinishGameHandler(finishGame, showGame, serializer));
         config.routes.get("/games", new GetAllGamesHandler(new ShowAllGamesUseCase(activeGames, finishedGames), serializer));
         config.routes.get("/games/{id}", new GetGameHandler(showGame, serializer));
