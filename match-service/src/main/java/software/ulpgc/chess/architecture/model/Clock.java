@@ -5,6 +5,10 @@ import java.time.Instant;
 
 public record Clock(Duration white, Duration black, Color activeColor, Instant startOfTurn) {
 
+    public static Clock initial(Instant start, Duration duration) {
+        return new Clock(duration, duration, Color.White, start);
+    }
+
     public Clock afterMove(Instant now){
         return isWhiteTurn() ? nextInWhiteTurn(now) : nextInBlackTurn(now);
     }

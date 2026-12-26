@@ -12,7 +12,8 @@ public enum Color {
     }
     public char getSymbol() { return symbol; }
 
-    public static Color from(char symbol) {
+    public static
+    Color from(char symbol) {
         return Arrays.stream(Color.values()).filter(color -> color.symbol == symbol).findFirst().orElse(null);
     }
 }
