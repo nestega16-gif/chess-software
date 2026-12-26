@@ -6,7 +6,8 @@ import java.util.Optional;
 
 public interface MatchRepository {
     String giveUniqueId();
-    void add(Match room);
+    void add(Match match);
+    void update(Match match);
     Optional<Match> find(String id);
     void remove(String id);
 }
